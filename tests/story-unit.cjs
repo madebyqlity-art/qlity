@@ -26,6 +26,7 @@ assert.equal(crypto.createHash('sha256').update(fs.readFileSync('assets/amna-tuz
 assert(html.includes('data-nav="ql-prica">QL priča</a>'));
 assert(html.includes('<a href="#ql-prica">QL priča</a>'));
 assert(css.includes('grid-template-areas: "heading" "portrait" "copy"'));
+assert(!/\.ql-story__portrait\s*\{[^}]*position:\s*sticky/.test(css));
 ctx.location.hash='#shop';ctx.render();assert.equal(nav.find(a=>a.key==='shop').current,'page');assert.equal(nav.find(a=>a.key==='ql-prica').current,null);
 ctx.location.hash='#home';ctx.render();assert.equal(nav.find(a=>a.key==='home').current,'page');
 console.log('PASS: QL priča navigation, route, tab title, story, image bytes, responsive layout and active-link state.');

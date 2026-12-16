@@ -325,7 +325,6 @@ body:has(.closing){background:var(--cream)}
 .ql-story__copy p:first-child { font-size: clamp(1rem, 1.25vw, 1.125rem); font-weight: 500; line-height: 1.7; }
 .ql-story__copy .ql-story__byline { margin-top: 2em; padding-top: 1.1em; border-top: 1px solid var(--line); font-weight: 500; color: var(--accent); }
 @media (min-width: 901px) and (min-height: 780px) {
-  .ql-story__portrait { position: sticky; top: calc(var(--header-h) + var(--safe-top) + 22px); }
   .ql-story__portrait img { max-width: min(100%, calc((100svh - var(--header-h) - var(--safe-top) - 46px) * .666015625)); }
 }
 @media (max-width: 900px) {

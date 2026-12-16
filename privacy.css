@@ -29,7 +29,6 @@
 .cookie-dialog { width:min(680px,calc(100% - 24px)); max-height:calc(100dvh - 24px); margin:auto; border:1px solid var(--line); border-radius:24px; padding:clamp(18px,4vw,32px); overflow:auto; background:var(--cream); color:var(--ink); }
 .cookie-dialog::backdrop { background:rgba(32,26,20,.45); }
 .cookie-dialog__top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
-.cookie-dialog__close { background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:44px;height:44px;flex:0 0 auto;font:inherit;cursor:pointer; }
 .cookie-category { padding:16px 0; border-top:1px solid var(--line); }
 .cookie-category__row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px; }
 .cookie-category__row h3 { font-size:1.05rem; }
@@ -62,7 +61,6 @@
 .cookie-switch input { margin:0; }
 .cookie-actions .btn { min-height:48px; padding-inline:18px; flex:1 1 180px; text-wrap:balance; }
 .cookie-actions .btn[data-cookie-accept],.cookie-actions .btn[data-cookie-reject] { flex-basis:180px; }
-.cookie-dialog__close:hover { background:var(--linen); }
 .cookie-dialog .cookie-status:empty { display:none; }
 body:has(.cookie-dialog[open]) { overflow:hidden; }
 .cookie-dev-label { color:var(--accent); font-size:.8rem !important; font-weight:600; letter-spacing:.04em; margin-bottom:10px; }
@@ -79,6 +77,8 @@ body:has(.cookie-dialog[open]) { overflow:hidden; }
  .cookie-category { padding:14px 0; }
  .cookie-preview-tools__actions .btn { width:100%; }
 }
-.cookie-actions [hidden] { display:none!important; } .cookie-switch:has(input:disabled) { color:var(--umber); cursor:default; } .cookie-switch input:disabled { cursor:default; }
+.cookie-actions[hidden], .cookie-actions [hidden] { display:none!important; } .cookie-switch:has(input:disabled) { color:var(--umber); cursor:default; } .cookie-switch input:disabled { cursor:default; }
 .legal-table-hint { display:none; font-size:.875rem; color:var(--umber); margin-bottom:8px; }
 @media(max-width:700px) { .legal-table-hint { display:block; } }
+
+.legal-page section > button[data-cookie-open] { margin-top:24px; }

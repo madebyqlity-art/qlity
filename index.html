@@ -1317,6 +1317,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
       <nav class="nav" aria-label="Glavna navigacija">
         <a class="nav__link" href="#" data-nav="home">Home</a>
         <a class="nav__link" href="#shop" data-nav="shop">QL proizvodi</a>
+        <a class="nav__link" href="#ql-prica" data-nav="ql-prica">QL priča</a>
         <div class="nav__cart-wrap">
         <button class="nav__link nav__cart" type="button" id="cart-open" aria-expanded="false" aria-controls="cart">
           <span class="sr-only">Korpa</span>
@@ -1351,6 +1352,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
       <nav class="site-footer__nav" aria-label="Podnožje">
         <a href="#">Home</a>
         <a href="#shop">QL proizvodi</a>
+        <a href="#ql-prica">QL priča</a>
       </nav>
       <p class="site-footer__legal">© 2026 QLITY d.o.o.</p>
       <nav class="site-footer__privacy" aria-label="Privatnost i kupovina">
@@ -1758,6 +1760,30 @@ body:has(.closing) .site-footer { margin-top: -56px; }
   var H = { priceLabel: priceLabel, productAction: productAction, esc: esc, COPY: COPY, PRODUCTS: PRODUCTS, productCard: productCard };
   function pageHome() { return T.home(H); }
   function pageShop() { return T.shop(H); }
+  function pageStory() {
+    return `<div class="page ql-story"><article class="wrap ql-story__layout" aria-labelledby="ql-story-title">
+      <header class="ql-story__heading">
+        <h1 id="ql-story-title" tabindex="-1">Novo poglavlje. U ritmu kreiranja slučajnih neslučajnosti</h1>
+      </header>
+      <figure class="ql-story__portrait">
+        <img src="assets/amna-tuzovic.webp" width="1364" height="2048" alt="Amna Tuzović" decoding="async">
+      </figure>
+      <div class="ql-story__copy">
+        <p>Iza svakog dobrog brenda stoji dobra priča. Naša se trenutno piše, pa smo odlučili da ne čekamo posljednju tačku da bismo vam je ispričali.</p>
+        <p>Priznajem, prvobitni plan bio je da ovaj dio stranice sačeka završetak cijelog QL preuređenja. Htjela sam da sve bude na svom mjestu prije nego što otvorimo vrata i predstavimo ono što nastaje. Ali, odlučili smo napraviti izuzetak i pustiti vas malo bliže onome što se krije iza svega ovoga. Pa, evo nas…</p>
+        <p>Ja sam Amna. Zaljubljenica u život, radoznalost, lijepe ideje, neočekivane susrete i sve one male detalje koji svakodnevicu čine zanimljivijom. Volim kada stvari dobiju svoj smisao, kada se ideje pretvaraju u konkretne oblike i kada se, uz malo mašte i mnogo organizacije, i naizgled nespojive stvari lijepo poslože.</p>
+        <p>Godinama sam, lutajući gradovima izvan BiH, zavirivala u male concept storeove, knjižare, i prodavnice u kojima i najobičniji predmet ima neku svoju priču. Svaki put bih pomislila: <em>Zašto ovako nešto nemamo i kod nas?</em> A onda sam, umjesto da nastavim tražiti, odlučila napraviti nešto svoje.</p>
+        <p>Tako je nastala ideja za QL Shop. Ili, možda bolje rečeno, tako je jedna ideja pronašla svoj put do mene. Serendipity je zapravo cijela filozofija našeg koncepta. Ona lijepa, pomalo neplanirana otkrića koja se dogode usput. Trenuci kada tražiš jedno, pronađeš nešto sasvim drugo, a ispostavi se da je baš to trebalo da pronađeš. Upravo takve trenutke, predmete i male radosti želimo unositi u svakodnevicu. Da QL Shop bude mjesto na kojem te čeka nešto neočekivano, a baš potrebno.</p>
+        <p>U oblikovanju ove priče važnu ulogu ima dizajnerica Amina Begovac, moja prijateljica i, u ovom kreativno-dizajnerskom univerzumu, često šefica, što očekivano otvara prostor za poneku rundu dobronamjernog neslaganja i ne baš mali broj revizija. S njom dijelim ljubav prema detaljima, promišljenim idejama i inteligentno razigranom pristupu koji se provlači kroz sve što stvaramo i način na koji pišemo QL priču.</p>
+        <p>Iza kulisa je i čitava mala mreža dragih ljudi koji su svojim znanjem, podrškom, sugestijama i ponekim ohrabrujućim „hajde, možeš ti to” pomogli da ova ideja dobije svoj oblik.</p>
+        <p>QL Shop je mnogo više od mjesta na kojem se nešto kupuje. Želimo stvarati male stvari koje imaju smisla, bude radoznalost, olakšavaju svakodnevicu i podsjećaju nas da i običan dan može imati nešto posebno u sebi.</p>
+        <p>A QL priča? Ona tek hvata zalet. Trenutno smo negdje između skice, ideje, nekoliko otvorenih tabova i uzbuđenja zbog svega što dolazi.</p>
+        <p>Radujemo se što ćemo uskoro s vama otkriti novo poglavlje Qlity-a.</p>
+        <p>Do tada, ostanite radoznali. Nikad ne znate šta vas lijepo može pronaći usput.</p>
+        <p class="ql-story__byline">Amna Tuzović • CEO, Qlity</p>
+      </div>
+    </article></div>`;
+  }
   function confirmationItem(item){
     var p=byId(item.id);
     return '<li class="confirmation-item"><img src="'+esc(p.cardImage||p.thumb)+'" alt="" width="72" height="72"><div><p class="confirmation-item__name"><a href="#'+esc(p.id)+'">'+esc(p.name)+'</a></p><p class="confirmation-item__meta">'+LANGUAGES[item.language]+' · '+item.quantity+' kom.</p></div></li>';
@@ -2006,18 +2032,18 @@ body:has(.closing) .site-footer { margin-top: -56px; }
 
   var currentRoute = null;
   var firstRender = true;
-  var TITLES = { home: "QLITY", shop: "QL proizvodi | QLITY", narudzba: "Narudžba | QLITY", "pregled-narudzbe": "Pregled narudžbe | QLITY" };
+  var TITLES = { home: "QLITY", shop: "QL proizvodi | QLITY", "ql-prica": "QL priča | QLITY", narudzba: "Narudžba | QLITY", "pregled-narudzbe": "Pregled narudžbe | QLITY" };
 
   function parseRoute() {
     var h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
     if(h==="ql-iskra")h="kalendar-wanderlust"; if(h==="ql-nit")h="kalendar-serenity"; if(h==="hvala")h="pregled-narudzbe";
     if (h === "" || h === "pocetna" || h === "home") return "home";
-    if (h === "shop" || h === "narudzba" || h === "pregled-narudzbe" || byId(h) || window.QL_PRIVACY_CONTENT.has(h)) return h;
+    if (h === "shop" || h === "ql-prica" || h === "narudzba" || h === "pregled-narudzbe" || byId(h) || window.QL_PRIVACY_CONTENT.has(h)) return h;
     return "home";
   }
 
   function setActiveNav(route) {
-    var key = route === "home" ? "home" : (route === "shop" || byId(route)) ? "shop" : "";
+    var key = route === "home" ? "home" : (route === "shop" || byId(route)) ? "shop" : route === "ql-prica" ? "ql-prica" : "";
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (a) {
       var on = a.getAttribute("data-nav") === key;
       a.classList.toggle("is-active", on);
@@ -2031,6 +2057,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
     var p = byId(route);
     if (route === "home") app.innerHTML = pageHome();
     else if (route === "shop") app.innerHTML = pageShop();
+    else if (route === "ql-prica") app.innerHTML = pageStory();
     else if (p) app.innerHTML = pageProduct(p);
     else if (route === "narudzba") app.innerHTML = pageCheckout();
     else if (route === "pregled-narudzbe") app.innerHTML = pageReview();

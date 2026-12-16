@@ -48,3 +48,7 @@ The browser path is optional when Playwright's default Chromium is installed. Br
 ## Purchase UX update
 
 Shop and related-product cards show an image, name, available languages, price, and short description. Language and quantity controls remain on details pages, with Bosanski selected by default. The review button is disabled until all required fields are valid. The checkout has no order backend. Payment instructions use per-field copy icons; unavailable values show a dash. Company footer details were supplied by the owner. Run `node tests/shop-ux-e2e.cjs` for the discovery-card and responsive-layout regression checks.
+
+## Checkout buyer and delivery fields
+
+Checkout defaults to Fizičko lice and payment on delivery. Pravno lice adds company name and JIB (required), optional VAT number, and bank transfer as the second payment option. Switching to Fizičko lice resets the payment to cash on delivery. Contact and address fields use the selected country and phone calling code; the same-delivery checkbox defaults to checked, and unchecking it reveals a separate required recipient/address form. Hidden fields are disabled and excluded from validation and submitted form data. Buyer and delivery details remain in memory only, as before.

@@ -1847,9 +1847,11 @@ body:has(.closing) .site-footer { margin-top: -56px; }
     "</div></div></div>";
   }
 
+  var PHONE_CODES = [["🇧🇦 BiH", "+387"], ["🇭🇷 HR", "+385"], ["🇷🇸 RS", "+381"], ["🇲🇪 ME", "+382"], ["🇸🇮 SI", "+386"], ["🇦🇹 AT", "+43"], ["🇩🇪 DE", "+49"], ["Drugi", ""]];
+
   function field(o) {
     var id = "f-" + o.name;
-    var attrs = ' id="' + id + '" name="' + o.name + '"' + (o.required ? ' required aria-required="true"' : "") +
+    var attrs = ' id="' + id + '" name="' + o.name + '" data-checkout-field' + (o.required ? ' required aria-required="true"' : "") +
       (o.autocomplete ? ' autocomplete="' + o.autocomplete + '"' : "") + ' aria-describedby="' + id + '-err"';
     var control;
     if (o.type === "select") {
@@ -1860,23 +1862,45 @@ body:has(.closing) .site-footer { margin-top: -56px; }
       control = "<textarea" + attrs + ' rows="3"></textarea>';
     } else {
       control = '<input type="' + (o.type || "text") + '"' + attrs + (o.inputmode ? ' inputmode="' + o.inputmode + '"' : "") + ">";
+      if(o.type === "tel"){
+        control = '<div class="phone-control"><select id="' + id + '-pozivni" name="' + o.name + '_pozivni" aria-label="Pozivni broj – ' + o.label + '" autocomplete="off">' +
+          PHONE_CODES.map(function(p){return '<option value="'+p[1]+'">'+p[0]+(p[1]?' '+p[1]:'')+'</option>';}).join('') + '</select>' + control + '</div>';
+      }
     }
     return '<div class="field' + (o.full ? " field--full" : "") + '">' +
-      '<label for="' + id + '">' + o.label + "</label>" + control +
+      '<label for="' + id + '">' + o.label + (o.required?' <span class="field-required" aria-hidden="true">*</span>':'') + "</label>" + control +
       '<p class="field__error" id="' + id + '-err"></p></div>';
+  }
+
+  function contactFields(prefix, group, isDelivery) {
+    var auto = function(token){return group + ' ' + token;};
+    return field({name:prefix+'ime',label:'Ime',required:true,autocomplete:auto('given-name')})+
+      field({name:prefix+'prezime',label:'Prezime',required:true,autocomplete:auto('family-name')})+
+      (isDelivery?'':field({name:prefix+'email',label:'E-mail',type:'email',required:true,autocomplete:auto('email'),inputmode:'email',full:true}))+
+      field({name:prefix+'telefon',label:'Broj telefona',type:'tel',required:true,autocomplete:auto('tel'),inputmode:'tel',full:true})+
+      field({name:prefix+'drzava',label:'Država',type:'select',required:true,autocomplete:auto('country-name'),full:true})+
+      '<fieldset class="checkout-other-country field--full" id="'+prefix+'other-country" hidden disabled>'+field({name:prefix+'drzava_druga',label:'Naziv države',required:true,full:true})+'</fieldset>'+
+      '<div class="fields checkout-address-pair field--full">'+
+      field({name:prefix+'ulica',label:'Adresa',required:true,autocomplete:auto('address-line1')})+
+      field({name:prefix+'broj',label:'Broj stana/kuće, ulaz…',autocomplete:auto('address-line2')})+
+      field({name:prefix+'grad',label:'Grad',required:true,autocomplete:auto('address-level2')})+
+      field({name:prefix+'postanski',label:'Poštanski broj',required:true,autocomplete:auto('postal-code')})+
+      '</div>';
   }
 
   function pageCheckout() {
     if(!cart.length)return '<div class="page page-empty"><div class="wrap"><h1 class="sr-only" tabindex="-1">Narudžba</h1>'+emptyBlock()+'</div></div>';
-    return '<div class="page"><div class="wrap"><div class="co-top"><a class="co-back" href="#shop">' + T.arrow(-1) + 'Nazad na shop</a></div><h1 class="sr-only" tabindex="-1">Narudžba</h1><div class="co"><div class="checkout-main"><form class="co-form" id="co-form" method="post" autocomplete="on" novalidate><section class="form-section" aria-labelledby="fs-delivery"><h2 id="fs-delivery">Podaci za dostavu</h2><div class="fields">'+
-      field({name:'ime',label:'Ime i prezime',required:true,autocomplete:'name',full:true})+
-      field({name:'email',label:'E-mail',type:'email',required:true,autocomplete:'email',inputmode:'email'})+
-      field({name:'telefon',label:'Broj telefona',type:'tel',required:true,autocomplete:'tel',inputmode:'tel'})+
-      field({name:'ulica',label:'Ulica i broj',required:true,autocomplete:'address-line1',full:true})+
-      field({name:'grad',label:'Grad',required:true,autocomplete:'address-level2'})+
-      field({name:'postanski',label:'Poštanski broj',required:true,autocomplete:'postal-code'})+
-      field({name:'napomena',label:'Napomena za dostavu (neobavezno)',type:'textarea',full:true})+
-      '</div></section><fieldset class="payment-options"><legend>Način plaćanja</legend><label class="co-choice"><input type="radio" name="payment" value="cod" checked required><span>Plaćanje pouzećem<small>Narudžbu plaćate prilikom dostave.</small></span></label><label class="co-choice"><input type="radio" name="payment" value="bank" required><span>Uplata na račun<small>Plaćanje putem bankovne uplate prije slanja narudžbe.</small></span></label></fieldset><button class="btn btn--primary co-submit" type="submit" disabled>Potvrdi narudžbu</button><p id="checkout-status" role="status"></p></form><div class="co-privacy"><p>Podaci služe obradi narudžbe i komunikaciji. Više u <a href="#politika-privatnosti" target="_blank" rel="noopener">Politici privatnosti<span class="sr-only"> (nova kartica)</span></a> i <a href="#uslovi-kupovine" target="_blank" rel="noopener">Uslovima kupovine<span class="sr-only"> (nova kartica)</span></a>.</p><label class="co-marketing"><input type="checkbox" id="f-marketing" name="marketing" form="co-form"><span>Želim primati novosti, posebne ponude i promotivne obavijesti putem e-maila. Saglasnost mogu povući u bilo kojem trenutku. (Neobavezno.)</span></label>'+'</div></div><aside class="summary" aria-labelledby="sum-title"><h2 id="sum-title">Sažetak narudžbe</h2><div id="sum-items"></div></aside></div></div></div>';
+    return '<div class="page"><div class="wrap"><div class="co-top"><a class="co-back" href="#shop">' + T.arrow(-1) + 'Nazad na shop</a></div><h1 class="sr-only" tabindex="-1">Narudžba</h1><div class="co"><div class="checkout-main"><form class="co-form" id="co-form" method="post" autocomplete="on" novalidate><section class="form-section" aria-labelledby="fs-buyer"><h2 id="fs-buyer">Podaci o kupcu</h2>'+
+      '<fieldset class="checkout-buyer-type"><legend class="sr-only">Tip kupca</legend><label class="checkout-buyer-type__option"><input type="radio" name="buyer_type" value="individual" checked><span>Fizičko lice</span></label><label class="checkout-buyer-type__option"><input type="radio" name="buyer_type" value="company" aria-controls="checkout-company"><span>Pravno lice</span></label></fieldset>'+
+      '<fieldset class="fields checkout-company" id="checkout-company" hidden disabled><legend class="sr-only">Podaci o pravnom licu</legend>'+
+      field({name:'firma',label:'Naziv firme',required:true,autocomplete:'section-buyer organization',full:true})+
+      field({name:'jib',label:'JIB',required:true,inputmode:'numeric'})+
+      field({name:'pdv',label:'PDV broj (neobavezno)',inputmode:'numeric'})+
+      '</fieldset><div class="fields">'+contactFields('', 'section-buyer billing', false)+'</div>'+
+      '<label class="checkout-same-delivery"><input type="checkbox" name="same_delivery" id="f-same-delivery" value="yes" checked aria-controls="checkout-delivery"><span>Koristi iste podatke za dostavu</span></label></section>'+
+      '<section class="form-section checkout-delivery" id="checkout-delivery" aria-labelledby="fs-delivery" hidden><h2 id="fs-delivery">Podaci za dostavu</h2><fieldset class="fields" id="checkout-delivery-fields" disabled><legend class="sr-only">Podaci za dostavu</legend>'+contactFields('dostava_', 'section-delivery shipping', true)+'</fieldset></section>'+
+      '<div class="fields checkout-note">'+field({name:'napomena',label:'Napomena za dostavu (neobavezno)',type:'textarea',full:true})+'</div>'+
+      '<fieldset class="payment-options"><legend>Način plaćanja</legend><label class="co-choice"><input type="radio" name="payment" value="cod" checked required><span>Plaćanje pouzećem<small>Narudžbu plaćate prilikom dostave.</small></span></label><label class="co-choice" id="checkout-bank" hidden><input type="radio" name="payment" value="bank" required disabled><span>Uplata na račun<small>Plaćanje putem bankovne uplate prije slanja narudžbe.</small></span></label></fieldset><button class="btn btn--primary co-submit" type="submit" disabled>Potvrdi narudžbu</button><p id="checkout-status" role="status"></p></form><div class="co-privacy"><p>Podaci služe obradi narudžbe i komunikaciji. Više u <a href="#politika-privatnosti" target="_blank" rel="noopener">Politici privatnosti<span class="sr-only"> (nova kartica)</span></a> i <a href="#uslovi-kupovine" target="_blank" rel="noopener">Uslovima kupovine<span class="sr-only"> (nova kartica)</span></a>.</p><label class="co-marketing"><input type="checkbox" id="f-marketing" name="marketing" form="co-form"><span>Želim primati novosti, posebne ponude i promotivne obavijesti putem e-maila. Saglasnost mogu povući u bilo kojem trenutku. (Neobavezno.)</span></label>'+'</div></div><aside class="summary" aria-labelledby="sum-title"><h2 id="sum-title">Sažetak narudžbe</h2><div id="sum-items"></div></aside></div></div></div>';
   }
   function renderCheckoutItems(){
     var box=document.getElementById('sum-items');if(!cart.length){render();return;}
@@ -1889,11 +1913,15 @@ body:has(.closing) .site-footer { margin-top: -56px; }
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var submitted = false;
 
-  function validateField(el) {
-    var msg = "";
+  function fieldError(el) {
     var v = (el.value || "").trim();
-    if (el.required && !v) msg = "Ovo polje je obavezno.";
-    else if (el.name === "email" && v && !EMAIL_RE.test(v)) msg = "Unesi ispravnu email adresu, npr. ime@primjer.ba.";
+    if (el.required && !v) return "Ovo polje je obavezno.";
+    if (el.type === "email" && v && !EMAIL_RE.test(v)) return "Unesi ispravnu email adresu, npr. ime@primjer.ba.";
+    return el.checkValidity() ? "" : "Provjeri unesene podatke.";
+  }
+
+  function validateField(el) {
+    var msg = el.matches(':disabled') ? "" : fieldError(el);
     var wrap = el.closest(".field");
     var err = document.getElementById(el.id + "-err");
     wrap.classList.toggle("has-error", !!msg);
@@ -1902,34 +1930,78 @@ body:has(.closing) .site-footer { margin-top: -56px; }
     return !msg;
   }
 
+  function checkoutContact(draft, prefix) {
+    function value(name){return (draft[prefix+name]||'').trim();}
+    var local = value('telefon'), code = value('telefon_pozivni');
+    var telephone = local && code && !/^(?:\+|00)/.test(local) ? code+' '+local.replace(/^0(?=\d)/,'') : local;
+    return {ime:value('ime'),prezime:value('prezime'),email:value('email'),telefon:telephone,
+      drzava:value('drzava')==='Druga država'?value('drzava_druga'):value('drzava'),
+      ulica:value('ulica'),broj:value('broj'),grad:value('grad'),postanski:value('postanski')};
+  }
+
+  function checkoutDetails(draft) {
+    var company = draft.buyer_type==='company';
+    var billing = checkoutContact(draft,'');
+    if(company){billing.firma=(draft.firma||'').trim();billing.jib=(draft.jib||'').trim();billing.pdv=(draft.pdv||'').trim();}
+    var sameDelivery = draft.same_delivery==='yes';
+    var delivery = sameDelivery ? Object.assign({},billing) : checkoutContact(draft,'dostava_');
+    delivery.napomena=(draft.napomena||'').trim();
+    return {buyerType:company?'company':'individual',billing:billing,sameDelivery:sameDelivery,delivery:delivery,payment:company&&draft.payment==='bank'?'bank':'cod'};
+  }
+
   function bindCheckout(){
     var form=document.getElementById('co-form');if(!form)return;
     submitted=false;renderCheckoutItems();
-    if(checkoutDraft)Object.keys(checkoutDraft).forEach(function(name){
-      var el=form.elements.namedItem(name);if(!el)return;
-      if(name==='payment'){var choice=form.querySelector('[name="payment"][value="'+checkoutDraft[name]+'"]');if(choice)choice.checked=true;}
-      else el.value=checkoutDraft[name];
-    });
-    function updateSubmit(){form.querySelector('.co-submit').disabled=!cart.length||!Array.from(form.querySelectorAll('.field [required]')).every(function(el){return el.value.trim()&&el.checkValidity()&&(el.name!=='email'||EMAIL_RE.test(el.value.trim()));});}
-    form.addEventListener('input',updateSubmit);form.addEventListener('change',updateSubmit);
+    if(!cart.length)return;
+    var sameDelivery=form.querySelector('#f-same-delivery');
+    var company=form.querySelector('[name="buyer_type"][value="company"]');
+    var bank=form.querySelector('[name="payment"][value="bank"]');
+    var cod=form.querySelector('[name="payment"][value="cod"]');
+    if(checkoutDraft){
+      sameDelivery.checked=checkoutDraft.same_delivery==='yes';
+      Object.keys(checkoutDraft).forEach(function(name){
+        var el=form.elements.namedItem(name);if(!el)return;
+        if(name==='payment'||name==='buyer_type')el.value=checkoutDraft[name];
+        else if(name!=='same_delivery')el.value=checkoutDraft[name];
+      });
+    }
+    function section(id,enabled){
+      var el=form.querySelector('#'+id);el.hidden=!enabled;el.disabled=!enabled;
+    }
+    function syncCheckout(){
+      section('checkout-company',company.checked);
+      var bankOption=form.querySelector('#checkout-bank');
+      bankOption.hidden=!company.checked;bank.disabled=!company.checked;
+      if(!company.checked)cod.checked=true;
+      var deliveryForm=form.querySelector('#checkout-delivery-fields');
+      form.querySelector('#checkout-delivery').hidden=sameDelivery.checked;
+      deliveryForm.disabled=sameDelivery.checked;
+      section('other-country',form.querySelector('#f-drzava').value==='Druga država');
+      section('dostava_other-country',!sameDelivery.checked&&form.querySelector('#f-dostava_drzava').value==='Druga država');
+      Array.from(form.querySelectorAll('[data-checkout-field]:disabled[aria-invalid]')).forEach(validateField);
+    }
+    function activeFields(){return Array.from(form.querySelectorAll('[data-checkout-field]:not(:disabled)'));}
+    function updateSubmit(){form.querySelector('.co-submit').disabled=!cart.length||!activeFields().every(function(el){return !fieldError(el);});}
+    function update(){syncCheckout();updateSubmit();}
+    form.addEventListener('input',updateSubmit);form.addEventListener('change',update);
     form.addEventListener('focusin',function(){setTimeout(updateSubmit,100);});
-    form.addEventListener('focusout',updateSubmit);updateSubmit();
+    form.addEventListener('focusout',updateSubmit);update();
     form.addEventListener('submit',function(e){
       e.preventDefault();
+      syncCheckout();
       submitted=true;var firstBad=null;
-      Array.from(form.elements).forEach(function(el){if(el.closest('.field')&&!validateField(el)&&!firstBad)firstBad=el;});
+      activeFields().forEach(function(el){if(!validateField(el)&&!firstBad)firstBad=el;});
       if(firstBad){firstBad.focus();document.getElementById('checkout-status').textContent='Provjerite obavezna polja.';return;}
       if(!cart.length)return;
       checkoutDraft=Object.fromEntries(new FormData(form).entries());
-      lastOrder={items:cart.map(function(i){return Object.assign({},i);}),totals:totals(cart),payment:checkoutDraft.payment,delivery:{ime:checkoutDraft.ime,email:checkoutDraft.email,telefon:checkoutDraft.telefon,ulica:checkoutDraft.ulica,grad:checkoutDraft.grad,postanski:checkoutDraft.postanski,napomena:checkoutDraft.napomena||''},status:'preview'};
+      lastOrder=Object.assign({items:cart.map(function(i){return Object.assign({},i);}),totals:totals(cart),status:'preview'},checkoutDetails(checkoutDraft));
       checkoutDraft=null;
       clearCart();
       location.hash='pregled-narudzbe';
     });
-    form.addEventListener('input',function(e){if(submitted&&e.target.closest('.field')){validateField(e.target);if(!form.querySelector('[aria-invalid="true"]'))document.getElementById('checkout-status').textContent='';}});
-    form.addEventListener('focusout',function(e){if(e.target.closest('.field')&&(submitted||e.target.value))validateField(e.target);});
+    form.addEventListener('input',function(e){if(submitted&&e.target.matches('[data-checkout-field]:not(:disabled)')){validateField(e.target);if(!form.querySelector('[aria-invalid="true"]'))document.getElementById('checkout-status').textContent='';}});
+    form.addEventListener('focusout',function(e){if(e.target.matches('[data-checkout-field]:not(:disabled)')&&(submitted||e.target.value))validateField(e.target);});
   }
-
 
   function bindAccordions() {
     app.addEventListener("click", function (e) {

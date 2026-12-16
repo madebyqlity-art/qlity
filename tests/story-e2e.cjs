@@ -11,6 +11,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   assert.equal(await page.locator('.ql-story__copy p').count(),12);
   await page.locator('.ql-story__portrait img').evaluate(img=>img.decode());
   assert.equal(await page.locator('.ql-story__portrait img').evaluate(img=>img.naturalWidth),1364);
+  assert.equal(await page.locator('.ql-story__portrait').evaluate(el=>getComputedStyle(el).position),'static');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   for(const selector of ['.site-header__logo','[data-nav="home"]','[data-nav="shop"]','[data-nav="ql-prica"]','#cart-open']){
    const box=await page.locator(selector).boundingBox();assert(box&&box.x>=0&&box.x+box.width<=width+1,selector+' at '+width);

@@ -260,6 +260,7 @@ body:has(.closing){background:var(--cream)}
 @media(max-width:400px){.pd-related__grid .card--related .card__media{flex-basis:86px}}
 
 .confirmation .review-notice{margin:8px 0 24px;max-width:none;color:var(--accent);font-weight:500}
+.confirmation__notice{margin:12px 0 0;color:var(--text);font-size:.9375rem;line-height:1.5;max-width:58ch}
 .confirmation__message{font-size:1.25rem;line-height:1.5;max-width:46ch}
 .confirmation--sample .confirmation__header{margin-bottom:28px}
 .review-delivery{margin-top:28px;padding:20px 24px;background:var(--linen);border-radius:20px}

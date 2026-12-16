@@ -345,9 +345,9 @@ body:has(.closing){background:var(--cream)}
   .ql-story__portrait img { border-radius: 32px; }
 }
 /* Keep all four navigation controls legible at the smallest widths, including multi-digit cart counts. */
-@media (max-width: 375px) {
+@media (max-width: 420px) {
   :root { --header-h: 110px; }
-  .site-header__bar { height: 94px; border-radius: 28px; padding: 3px 9px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: 44px 44px; gap: 0; }
+  .site-header__bar { height: 94px; border-radius: 28px; padding: 3px 9px; display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.8fr); grid-template-rows: 44px 44px; gap: 0; }
   .site-header__logo { grid-row: 1; grid-column: 1 / 3; justify-self: start; }
   .nav { display: contents; }
   .nav > [data-nav] { grid-row: 2; justify-content: center; font-size: .875rem; padding-inline: 3px; }
@@ -356,3 +356,12 @@ body:has(.closing){background:var(--cream)}
   .nav > [data-nav="ql-prica"] { grid-column: 3; }
   .nav__cart-wrap { grid-row: 1; grid-column: 3; justify-self: end; }
 }
+
+/* Product price note and the tax already included in the merchandise subtotal. */
+.pd .pd-purchase-card .pd-price { margin-bottom: 4px; }
+.pd .pd-purchase-card .pd-price-note { margin: 0 0 22px; font-size: .875rem; }
+.price-breakdown .vat-included { font-size: .875rem; }
+
+/* Sacramento – SIL Open Font License 1.1; the story's single handwritten word. */
+@font-face { font-family: "Sacramento"; src: url("fonts/Sacramento-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+.ql-story__serendipity { font-family: "Sacramento", var(--font-body); font-size: 1.35em; font-weight: 400; line-height: 1; }

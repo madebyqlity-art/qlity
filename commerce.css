@@ -270,7 +270,7 @@ body:has(.closing){background:var(--cream)}
 /* Checkout: use the existing QLITY fields and payment choices for both buyer types. */
 .co-form [hidden]{display:none!important}
 .co-form fieldset{min-inline-size:0}
-.checkout-buyer-type,.checkout-company,.checkout-other-country,.checkout-delivery fieldset{border:0;padding:0;margin:0;min-width:0}
+.checkout-buyer-type,.checkout-company,.checkout-delivery fieldset{border:0;padding:0;margin:0;min-width:0}
 .checkout-buyer-type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:48px;margin-bottom:24px;background:var(--cream)}
 .checkout-buyer-type__option{position:relative;display:grid;place-items:center;min-height:50px;padding:12px 8px;text-align:center;font:500 1rem/1.3 var(--font-body);color:var(--ink);border-radius:48px;cursor:pointer}
 .checkout-buyer-type__option input{position:absolute;opacity:0;width:1px;height:1px}
@@ -280,14 +280,6 @@ body:has(.closing){background:var(--cream)}
 .co-form .field{min-width:0}
 .field-required{color:var(--accent)}
 .checkout-address-pair{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
-.phone-control{display:grid;grid-template-columns:minmax(122px,auto) minmax(0,1fr);align-items:stretch;background:var(--cream);border:1px solid #E2D7CB;border-radius:48px;transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease)}
-.field .phone-control :is(select,input){min-width:0;width:100%;border:0;box-shadow:none;border-radius:0;background-color:transparent}
-.field .phone-control select{border-radius:48px 0 0 48px;border-right:1px solid var(--line);padding:12px 31px 12px 14px;background-position:calc(100% - 17px) 52%,calc(100% - 11px) 52%;font-size:.9375rem}
-.field .phone-control input{border-radius:0 48px 48px 0;padding-left:12px}
-.phone-control:hover{border-color:var(--clay)}
-.phone-control:focus-within{border-color:var(--accent);background:var(--paper);box-shadow:0 0 0 3px rgba(90,43,50,.16)}
-.field .phone-control :is(select,input):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.field.has-error .phone-control{border-color:var(--error)}
 .checkout-same-delivery{display:flex;align-items:flex-start;gap:10px;margin-top:24px;font-size:1rem;cursor:pointer}
 .checkout-same-delivery input{accent-color:var(--accent);width:20px;height:20px;flex:0 0 auto;margin:2px 0 0;cursor:pointer}
 .checkout-same-delivery input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -296,7 +288,4 @@ body:has(.closing){background:var(--cream)}
 @media(max-width:520px){
   .checkout-address-pair{grid-template-columns:minmax(0,1fr)}
   .checkout-buyer-type__option{font-size:.9375rem}
-  .phone-control{grid-template-columns:minmax(108px,auto) minmax(0,1fr)}
-  .field .phone-control select{padding-left:10px;font-size:.85rem}
-  .field .phone-control input{padding:12px 10px}
 }

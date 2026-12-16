@@ -1504,7 +1504,6 @@ body:has(.closing) .site-footer { margin-top: -56px; }
 
   var T = window.QL_THEME || {};
 
-  var COUNTRIES = ["Bosna i Hercegovina", "Hrvatska", "Srbija", "Crna Gora", "Slovenija", "Austrija", "Njemačka", "Druga država"];
 
   function priceLabel(product) {
     return money(product.price).replace(/,00(?= KM$)/, "");
@@ -1847,25 +1846,16 @@ body:has(.closing) .site-footer { margin-top: -56px; }
     "</div></div></div>";
   }
 
-  var PHONE_CODES = [["🇧🇦 BiH", "+387"], ["🇭🇷 HR", "+385"], ["🇷🇸 RS", "+381"], ["🇲🇪 ME", "+382"], ["🇸🇮 SI", "+386"], ["🇦🇹 AT", "+43"], ["🇩🇪 DE", "+49"], ["Drugi", ""]];
 
   function field(o) {
     var id = "f-" + o.name;
     var attrs = ' id="' + id + '" name="' + o.name + '" data-checkout-field' + (o.required ? ' required aria-required="true"' : "") +
       (o.autocomplete ? ' autocomplete="' + o.autocomplete + '"' : "") + ' aria-describedby="' + id + '-err"';
     var control;
-    if (o.type === "select") {
-      control = "<select" + attrs + ">" + COUNTRIES.map(function (c) {
-        return '<option value="' + c + '"' + (c === "Bosna i Hercegovina" ? " selected" : "") + ">" + c + "</option>";
-      }).join("") + "</select>";
-    } else if (o.type === "textarea") {
+    if (o.type === "textarea") {
       control = "<textarea" + attrs + ' rows="3"></textarea>';
     } else {
       control = '<input type="' + (o.type || "text") + '"' + attrs + (o.inputmode ? ' inputmode="' + o.inputmode + '"' : "") + ">";
-      if(o.type === "tel"){
-        control = '<div class="phone-control"><select id="' + id + '-pozivni" name="' + o.name + '_pozivni" aria-label="Pozivni broj – ' + o.label + '" autocomplete="off">' +
-          PHONE_CODES.map(function(p){return '<option value="'+p[1]+'">'+p[0]+(p[1]?' '+p[1]:'')+'</option>';}).join('') + '</select>' + control + '</div>';
-      }
     }
     return '<div class="field' + (o.full ? " field--full" : "") + '">' +
       '<label for="' + id + '">' + o.label + (o.required?' <span class="field-required" aria-hidden="true">*</span>':'') + "</label>" + control +
@@ -1878,8 +1868,6 @@ body:has(.closing) .site-footer { margin-top: -56px; }
       field({name:prefix+'prezime',label:'Prezime',required:true,autocomplete:auto('family-name')})+
       (isDelivery?'':field({name:prefix+'email',label:'E-mail',type:'email',required:true,autocomplete:auto('email'),inputmode:'email',full:true}))+
       field({name:prefix+'telefon',label:'Broj telefona',type:'tel',required:true,autocomplete:auto('tel'),inputmode:'tel',full:true})+
-      field({name:prefix+'drzava',label:'Država',type:'select',required:true,autocomplete:auto('country-name'),full:true})+
-      '<fieldset class="checkout-other-country field--full" id="'+prefix+'other-country" hidden disabled>'+field({name:prefix+'drzava_druga',label:'Naziv države',required:true,full:true})+'</fieldset>'+
       '<div class="fields checkout-address-pair field--full">'+
       field({name:prefix+'ulica',label:'Adresa',required:true,autocomplete:auto('address-line1')})+
       field({name:prefix+'broj',label:'Broj stana/kuće, ulaz…',autocomplete:auto('address-line2')})+
@@ -1932,10 +1920,10 @@ body:has(.closing) .site-footer { margin-top: -56px; }
 
   function checkoutContact(draft, prefix) {
     function value(name){return (draft[prefix+name]||'').trim();}
-    var local = value('telefon'), code = value('telefon_pozivni');
-    var telephone = local && code && !/^(?:\+|00)/.test(local) ? code+' '+local.replace(/^0(?=\d)/,'') : local;
+    var local = value('telefon');
+    var telephone = local && !/^(?:\+|00)/.test(local) ? '+387 '+local.replace(/^0(?=\d)/,'') : local;
     return {ime:value('ime'),prezime:value('prezime'),email:value('email'),telefon:telephone,
-      drzava:value('drzava')==='Druga država'?value('drzava_druga'):value('drzava'),
+      drzava:'Bosna i Hercegovina',
       ulica:value('ulica'),broj:value('broj'),grad:value('grad'),postanski:value('postanski')};
   }
 
@@ -1976,8 +1964,6 @@ body:has(.closing) .site-footer { margin-top: -56px; }
       var deliveryForm=form.querySelector('#checkout-delivery-fields');
       form.querySelector('#checkout-delivery').hidden=sameDelivery.checked;
       deliveryForm.disabled=sameDelivery.checked;
-      section('other-country',form.querySelector('#f-drzava').value==='Druga država');
-      section('dostava_other-country',!sameDelivery.checked&&form.querySelector('#f-dostava_drzava').value==='Druga država');
       Array.from(form.querySelectorAll('[data-checkout-field]:disabled[aria-invalid]')).forEach(validateField);
     }
     function activeFields(){return Array.from(form.querySelectorAll('[data-checkout-field]:not(:disabled)'));}

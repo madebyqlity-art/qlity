@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const html=fs.readFileSync('index.html','utf8'),store=new Map();
+const ctx={window:{},location:{hostname:'localhost'},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},byId:id=>({'kalendar-wanderlust':{price:120},'kalendar-serenity':{price:100}})[id],console};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync('commerce-config.js','utf8'),ctx);
+vm.runInContext(html.slice(html.indexOf('  var CONFIG ='),html.indexOf('  /* ---------- Elementi')),ctx);
+for(const value of [0,-1,1.2,'',Infinity,1000,'oops'])assert.equal(ctx.validQuantity(value),false);
+for(const value of [1,999,'2'])assert.equal(ctx.validQuantity(value),true);
+const entries=[{id:'kalendar-wanderlust',language:'bs',quantity:2},{id:'kalendar-wanderlust',language:'hr',quantity:1},{id:'kalendar-serenity',language:'bs',quantity:3}];
+assert.equal(ctx.totals(entries).subtotal,660);assert.equal(ctx.totals(entries).total,670);
+store.set('qlity-korpa',JSON.stringify([...entries,entries[0],{id:'kalendar-serenity',language:'xx',quantity:1},{id:'kalendar-serenity',language:'hr',quantity:1.5},'ql-iskra']));
+assert.equal(ctx.readCart().length,3);assert.equal(ctx.readCart()[0].quantity,4);
+ctx.CONFIG.delivery.price=7.55;assert.equal(ctx.totals(entries).total,667.55);
+store.set('qlity-korpa','broken');assert.equal(ctx.readCart().length,0);
+console.log('PASS: quantity validation, variant keys, cart sanitization/merging and delivery-inclusive arithmetic.');

@@ -22,7 +22,7 @@ assert(app.innerHTML.includes('U oblikovanju ove priče važnu ulogu ima dizajne
 assert(app.innerHTML.includes('Do tada, ostanite radoznali. Nikad ne znate šta vas lijepo može pronaći usput.'));
 assert(app.innerHTML.includes('Amna Tuzović • CEO, Qlity'));
 assert(app.innerHTML.includes('src="assets/amna-tuzovic.webp" width="1364" height="2048" alt="Amna Tuzović"'));
-assert.equal(crypto.createHash('sha256').update(fs.readFileSync('assets/amna-tuzovic.webp')).digest('hex'),'0aa6455eb5f1e2d92c19cff9d7aeac06fbebd18e09a3f88e326c1f5499520ad5');
+assert.equal(crypto.createHash('sha256').update(fs.readFileSync('assets/amna-tuzovic.webp')).digest('hex'),'7c1946c22f09dbec2dbb9a7e1f437e64e4a5ff4418970babda444e6b97cc7285');
 assert(html.includes('data-nav="ql-prica">QL priča</a>'));
 assert(html.includes('<a href="#ql-prica">QL priča</a>'));
 assert(css.includes('grid-template-areas: "heading" "portrait" "copy"'));

@@ -1766,8 +1766,8 @@ body:has(.closing) .site-footer { margin-top: -56px; }
   function pageReview() {
     if(!lastOrder)return '<div class="page"><div class="wrap confirmation"><h1 tabindex="-1">Pregled narudžbe nije dostupan</h1><p>Podaci za pregled čuvaju se samo dok je ova stranica otvorena.</p><a class="btn btn--secondary" href="#narudzba">Nazad na narudžbu</a></div></div>';
     var bankPayment=lastOrder.payment==='bank';
-    var message=bankPayment?'Za nastavak obrade potrebno je izvršiti uplatu.':'Pregled narudžbe je pripremljen.';
-    return '<div class="page"><div class="wrap confirmation confirmation--sample"><header class="confirmation__header"><h1 tabindex="-1">Hvala na narudžbi.</h1><p class="confirmation__message">'+message+'</p><p class="confirmation__notice">Narudžba nije poslana. '+(bankPayment?'Uplatu izvrši tek nakon potvrde narudžbe.':'')+'</p></header>'+
+    var message=bankPayment?'Za nastavak obrade potrebno je izvršiti uplatu.':'Tvoja narudžba je zaprimljena.';
+    return '<div class="page"><div class="wrap confirmation confirmation--sample"><header class="confirmation__header"><h1 tabindex="-1">Hvala na narudžbi.</h1><p class="confirmation__message">'+message+'</p></header>'+
       (bankPayment?'<section class="review-bank" aria-label="Podaci za uplatu">'+paymentInstructions(lastOrder)+'</section>':'')+
       '<a class="btn btn--secondary" href="#home">Nazad na Home</a></div></div>';
   }

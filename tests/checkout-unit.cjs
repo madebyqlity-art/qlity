@@ -27,7 +27,7 @@ for(const payment of ['bank','cod']){
  assert.equal(ctx.lastOrder.payment,payment);assert.equal(ctx.lastOrder.items.length,3);assert.equal(ctx.lastOrder.totals.total,280);
  assert.equal(ctx.cart.length,0);assert.deepEqual(JSON.parse(store.get('qlity-korpa')),[]);assert.equal(ctx.checkoutDraft,null);
  assert.equal(ctx.location.hash,'pregled-narudzbe');const page=ctx.pageReview();
- assert(!page.includes('Primjer potvrde'));assert(!page.includes('Tvoja narudžba je zaprimljena.'));assert(page.includes('Nazad na Home'));assert(page.includes('Narudžba nije poslana.'));
+ assert(!page.includes('Primjer potvrde'));assert.equal(page.includes('Tvoja narudžba je zaprimljena.'),payment==='cod');assert(page.includes('Nazad na Home'));assert(!page.includes('Narudžba nije poslana.'));assert(!page.includes('confirmation__notice'));
  assert.equal(page.includes('Podaci za uplatu'),payment==='bank');if(payment==='bank')assert(page.includes('280,00 KM'));
 }
 assert.equal(updates,2);assert(!ctx.breakdown(entries,true).includes('Kurirska dostava'));

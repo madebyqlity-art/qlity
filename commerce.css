@@ -159,7 +159,7 @@
   .shop-page .card__media,.shop-page .card__media::after,.shop-page .card__body,.shop-page .card__desc,.shop-page .card__buy{transition:none}
 }
 .shop-page .shop-category{margin:clamp(36px,5vw,64px) 0 0;font:500 clamp(1.5rem,2.3vw,2rem)/1.2 var(--font-head);color:var(--ink)}
-.shop-page .shop-description{margin:12px 0 0;font:400 1rem/1.6 var(--font-body);max-width:none;color:var(--text)}
+.shop-page .shop-description{margin:12px 0 0;font:400 1rem/1.6 var(--font-body);max-width:100%!important;color:var(--text)}
 .shop-page .shop-description+.cards{margin-top:20px}
 .shop-page .card__language{font:400 14px/1.4 var(--font-body);margin:4px 0 0;color:var(--text)}
 .pd .business-discounts{margin-top:10px;gap:5px}

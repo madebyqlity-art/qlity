@@ -19,18 +19,18 @@ function control(selector){if(!controls.has(selector))controls.set(selector,{dis
 const form={elements:[],querySelector:control,querySelectorAll:()=>[],addEventListener:(event,fn)=>{handlers[event]=fn}};
 ctx.document={getElementById:id=>id==='co-form'?form:{textContent:''}};
 ctx.renderCheckoutItems=()=>{};ctx.updateCartUI=()=>{updates++};
-const draft=()=>({buyer_type:buyer,same_delivery:same?'yes':undefined,payment:mode,ime:'Test',prezime:'Korisnik',email:'test@example.invalid',telefon:'061 123 456',telefon_pozivni:'+387',drzava:'Bosna i Hercegovina',ulica:'Testna ulica',broj:'1',grad:'Sarajevo',postanski:'71000',firma:'Test firma',jib:'1234567890123',pdv:'123456789012',dostava_ime:'Drugi',dostava_prezime:'Primalac',dostava_telefon:'091 123 456',dostava_telefon_pozivni:'+385',dostava_drzava:'Hrvatska',dostava_ulica:'Druga ulica',dostava_broj:'2',dostava_grad:'Zagreb',dostava_postanski:'10000'});
+const draft=()=>({buyer_type:buyer,same_delivery:same?'yes':undefined,payment:mode,ime:'Test',prezime:'Korisnik',email:'test@example.invalid',telefon:'061 123 456',ulica:'Testna ulica',broj:'1',grad:'Sarajevo',postanski:'71000',firma:'Test firma',jib:'1234567890123',pdv:'123456789012',dostava_ime:'Drugi',dostava_prezime:'Primalac',dostava_telefon:'063 123 456',dostava_ulica:'Druga ulica',dostava_broj:'2',dostava_grad:'Mostar',dostava_postanski:'88000'});
 ctx.FormData=class{entries(){return Object.entries(draft()).filter(([,v])=>v!==undefined)}};
 ctx.esc=s=>String(s);ctx.CONFIG.delivery.price=10;
-vm.runInContext(html.split('\n').find(line=>line.startsWith('  var COUNTRIES =')),ctx);
 vm.runInContext(html.slice(html.indexOf('  var EMAIL_RE ='),html.indexOf('  function fieldError(el)')),ctx);
-vm.runInContext(html.slice(html.indexOf('  var PHONE_CODES ='),html.indexOf('  function renderCheckoutItems')),ctx);
+vm.runInContext(html.slice(html.indexOf('  function field(o)'),html.indexOf('  function renderCheckoutItems')),ctx);
 vm.runInContext(html.slice(html.indexOf('  function fieldError(el)'),html.indexOf('  function bindAccordions()')),ctx);
 vm.runInContext(html.slice(html.indexOf('  function pageReview()'),html.indexOf('  var accOpen =')),ctx);
 ctx.T={arrow:()=>''};
 ctx.cart=entries;
 const markup=ctx.pageCheckout();
-for(const name of ['ime','prezime','email','telefon','drzava','ulica','broj','grad','postanski','firma','jib','pdv','dostava_ime','dostava_prezime','dostava_telefon','dostava_drzava','dostava_ulica','dostava_grad','dostava_postanski']) assert(markup.includes('id="f-'+name+'"'),name);
+for(const name of ['ime','prezime','email','telefon','ulica','broj','grad','postanski','firma','jib','pdv','dostava_ime','dostava_prezime','dostava_telefon','dostava_ulica','dostava_grad','dostava_postanski']) assert(markup.includes('id="f-'+name+'"'),name);
+assert(!markup.includes('<select'));assert(!markup.includes('name="drzava"'));assert(!markup.includes('name="dostava_drzava"'));assert(!markup.includes('pozivni'));
 assert(markup.includes('id="f-same-delivery" value="yes" checked'));assert(markup.includes('id="checkout-bank" hidden'));assert(markup.includes('id="checkout-delivery-fields" disabled'));assert(markup.includes('id="checkout-company" hidden disabled'));
 for(const [buyerType,payment,useSame,expected] of [['company','bank',false,'bank'],['company','cod',true,'cod'],['individual','bank',true,'cod'],['individual','cod',false,'cod']]){
  buyer=buyerType;mode=payment;same=useSame;ctx.cart=entries.map(x=>({...x}));ctx.writeCart(ctx.cart);ctx.checkoutDraft=null;
@@ -40,8 +40,8 @@ for(const [buyerType,payment,useSame,expected] of [['company','bank',false,'bank
  if(buyer==='individual')assert(control('[name="payment"][value="cod"]').checked);
  handlers.submit({preventDefault(){}});
  assert.equal(ctx.lastOrder.payment,expected);assert.equal(ctx.lastOrder.buyerType,buyer);assert.equal(ctx.lastOrder.sameDelivery,same);
- assert.equal(ctx.lastOrder.billing.telefon,'+387 61 123 456');assert.equal(ctx.lastOrder.delivery.telefon,same?'+387 61 123 456':'+385 91 123 456');
- assert.equal(ctx.lastOrder.delivery.ulica,same?'Testna ulica':'Druga ulica');assert.equal(ctx.lastOrder.delivery.drzava,same?'Bosna i Hercegovina':'Hrvatska');assert.equal(ctx.lastOrder.delivery.prezime,same?'Korisnik':'Primalac');
+ assert.equal(ctx.lastOrder.billing.telefon,'+387 61 123 456');assert.equal(ctx.lastOrder.delivery.telefon,same?'+387 61 123 456':'+387 63 123 456');
+ assert.equal(ctx.lastOrder.delivery.ulica,same?'Testna ulica':'Druga ulica');assert.equal(ctx.lastOrder.delivery.drzava,'Bosna i Hercegovina');assert.equal(ctx.lastOrder.delivery.prezime,same?'Korisnik':'Primalac');
  assert.equal(ctx.lastOrder.billing.firma,buyer==='company'?'Test firma':undefined);
  assert.equal(ctx.lastOrder.items.length,3);assert.equal(ctx.lastOrder.totals.total,280);
  assert.equal(ctx.cart.length,0);assert.deepEqual(JSON.parse(store.get('qlity-korpa')),[]);assert.equal(ctx.checkoutDraft,null);
@@ -51,6 +51,7 @@ for(const [buyerType,payment,useSame,expected] of [['company','bank',false,'bank
 }
 assert.equal(ctx.checkoutDetails({...draft(),telefon:'+387 61 123 456'}).billing.telefon,'+387 61 123 456');
 assert.equal(ctx.checkoutDetails({...draft(),telefon:'0038761123456'}).billing.telefon,'0038761123456');
-assert.equal(ctx.checkoutDetails({...draft(),drzava:'Druga država',drzava_druga:'Francuska'}).billing.drzava,'Francuska');
+assert.equal(ctx.checkoutDetails({...draft(),drzava:'Hrvatska',dostava_drzava:'Srbija'}).billing.drzava,'Bosna i Hercegovina');
+assert.equal(ctx.checkoutDetails({...draft(),same_delivery:undefined,dostava_drzava:'Srbija'}).delivery.drzava,'Bosna i Hercegovina');
 assert.equal(updates,4);assert(!ctx.breakdown(entries,true).includes('Kurirska dostava'));
 console.log('PASS: both buyer types, conditional payment/delivery state, normalized phone and country, separate addresses, confirmation copy, cart reset and payable total.');

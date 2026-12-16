@@ -46,7 +46,8 @@ for(const [buyerType,payment,useSame,expected] of [['company','bank',false,'bank
  assert.equal(ctx.lastOrder.items.length,3);assert.equal(ctx.lastOrder.totals.total,280);
  assert.equal(ctx.cart.length,0);assert.deepEqual(JSON.parse(store.get('qlity-korpa')),[]);assert.equal(ctx.checkoutDraft,null);
  assert.equal(ctx.location.hash,'pregled-narudzbe');const page=ctx.pageReview();
- assert(!page.includes('Primjer potvrde'));assert(!page.includes('Tvoja narudžba je zaprimljena.'));assert(page.includes('Nazad na Home'));assert(page.includes('Narudžba nije poslana.'));
+ assert(!page.includes('Primjer potvrde'));assert(!page.includes('Narudžba nije poslana.'));assert(!page.includes('confirmation__notice'));assert(page.includes('Nazad na Home'));
+ assert(page.includes('<h1 tabindex="-1">Hvala na narudžbi.</h1>'));assert(page.includes('<p class="confirmation__message">'+(expected==='bank'?'Za nastavak obrade potrebno je izvršiti uplatu.':'Tvoja narudžba je zaprimljena.')+'</p>'));assert.equal(page.includes('Tvoja narudžba je zaprimljena.'),expected==='cod');
  assert.equal(page.includes('Podaci za uplatu'),expected==='bank');if(expected==='bank')assert(page.includes('280,00 KM'));
 }
 assert.equal(ctx.checkoutDetails({...draft(),telefon:'+387 61 123 456'}).billing.telefon,'+387 61 123 456');

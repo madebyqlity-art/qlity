@@ -29,5 +29,6 @@ for(const id of ['kalendar-wanderlust','kalendar-serenity']){
  assert(page.indexOf(p.story[0])>page.indexOf('pd-story__divider'));
  for(const value of ['220 x 148 mm','300g papir, kunsdruck matt','kolor 4/4','Za pravna lica omogućeno je i žiralno plaćanje','QL\u00A0kalendar','42,75 KM / komad (5% popusta)','40,50 KM / komad (10% popusta)','38,25 KM / komad (15% popusta)','kontaktiraj nas za posebnu ponudu.','Sve cijene uključuju PDV. Dostava se obračunava posebno.'])assert(page.includes(value),id+': '+value);
  assert(page.includes('class="price pd-price">45 KM</p>'));
+ assert(page.includes('45 KM</p><p class="price-note pd-price-note">PDV uključen + poštarina</p>'));
 }
 console.log('PASS: catalogue and both detail templates, approved prices, stories, specifications, business discounts and payment copy.');

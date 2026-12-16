@@ -1316,7 +1316,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
       </a>
       <nav class="nav" aria-label="Glavna navigacija">
         <a class="nav__link" href="#" data-nav="home">Home</a>
-        <a class="nav__link" href="#shop" data-nav="shop">QL proizvodi</a>
+        <a class="nav__link" href="#shop" data-nav="shop">Made by Qlity</a>
         <a class="nav__link" href="#ql-prica" data-nav="ql-prica">QL priča</a>
         <div class="nav__cart-wrap">
         <button class="nav__link nav__cart" type="button" id="cart-open" aria-expanded="false" aria-controls="cart">
@@ -1351,7 +1351,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
       </a><div class="footer-company__details"><strong>QLITY d.o.o.</strong><span>JIB: 4202828940003</span><span>PIB: 202828940003</span><span>D-U-N-S Number: 672174460</span><a href="mailto:kuc.kuc@qlity.ba">kuc.kuc@qlity.ba</a><a href="https://share.google/Aj6IMBvZnHnovoByV" target="_blank" rel="noopener">Envera Šehovića 34, 71000 Sarajevo</a></div></div>
       <nav class="site-footer__nav" aria-label="Podnožje">
         <a href="#">Home</a>
-        <a href="#shop">QL proizvodi</a>
+        <a href="#shop">Made by Qlity</a>
         <a href="#ql-prica">QL priča</a>
       </nav>
       <p class="site-footer__legal">© 2026 QLITY d.o.o.</p>
@@ -1584,7 +1584,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
   function totals(list){
     var subtotal=list.reduce(function(sum,item){return sum+Math.round(byId(item.id).price*100)*item.quantity;},0);
     var delivery=Math.round(CONFIG.delivery.price*100);
-    return {subtotal:subtotal/100,delivery:delivery/100,total:(subtotal+delivery)/100};
+    return {subtotal:subtotal/100,vat:Math.round(subtotal*17/117)/100,delivery:delivery/100,total:(subtotal+delivery)/100};
   }
   function breakdown(list, showDeliveryDetails){
     var t=totals(list);
@@ -1593,7 +1593,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
       var detail=[CONFIG.delivery.provider,CONFIG.delivery.estimate].filter(Boolean).map(esc).join(' · ');
       if(detail)deliveryLabel+='<small>'+detail+'</small>';
     }
-    return '<dl class="price-breakdown"><div><dt>Međuzbir</dt><dd>'+money(t.subtotal)+'</dd></div><div><dt>'+deliveryLabel+'</dt><dd>'+money(t.delivery)+'</dd></div><div class="grand-total"><dt>Ukupno</dt><dd>'+money(t.total)+'</dd></div></dl>';
+    return '<dl class="price-breakdown"><div><dt>Međuzbir</dt><dd>'+money(t.subtotal)+'</dd></div>'+(showDeliveryDetails?'<div class="vat-included"><dt>PDV 17% (uključen)</dt><dd>'+money(t.vat)+'</dd></div>':'')+'<div><dt>'+deliveryLabel+'</dt><dd>'+money(t.delivery)+'</dd></div><div class="grand-total"><dt>Ukupno</dt><dd>'+money(t.total)+'</dd></div></dl>';
   }
   function picker(value,key,label){
     return '<div class="quantity-picker" role="group" aria-label="Količina: '+esc(label)+'"><button type="button" data-quantity="'+esc(key)+'" data-step="-1" aria-label="Smanji količinu" '+(value<=1?'disabled':'')+'>−</button><input type="number"'+(key==='product'?' id="product-quantity"':'')+' min="1" max="999" step="1" inputmode="numeric" value="'+value+'" data-quantity-input="'+esc(key)+'" aria-label="Količina: '+esc(label)+'"><button type="button" data-quantity="'+esc(key)+'" data-step="1" aria-label="Povećaj količinu" '+(value>=999?'disabled':'')+'>+</button></div>';
@@ -1773,7 +1773,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
         <p>Priznajem, prvobitni plan bio je da ovaj dio stranice sačeka završetak cijelog QL preuređenja. Htjela sam da sve bude na svom mjestu prije nego što otvorimo vrata i predstavimo ono što nastaje. Ali, odlučili smo napraviti izuzetak i pustiti vas malo bliže onome što se krije iza svega ovoga. Pa, evo nas…</p>
         <p>Ja sam Amna. Zaljubljenica u život, radoznalost, lijepe ideje, neočekivane susrete i sve one male detalje koji svakodnevicu čine zanimljivijom. Volim kada stvari dobiju svoj smisao, kada se ideje pretvaraju u konkretne oblike i kada se, uz malo mašte i mnogo organizacije, i naizgled nespojive stvari lijepo poslože.</p>
         <p>Godinama sam, lutajući gradovima izvan BiH, zavirivala u male concept storeove, knjižare, i prodavnice u kojima i najobičniji predmet ima neku svoju priču. Svaki put bih pomislila: <em>Zašto ovako nešto nemamo i kod nas?</em> A onda sam, umjesto da nastavim tražiti, odlučila napraviti nešto svoje.</p>
-        <p>Tako je nastala ideja za QL Shop. Ili, možda bolje rečeno, tako je jedna ideja pronašla svoj put do mene. Serendipity je zapravo cijela filozofija našeg koncepta. Ona lijepa, pomalo neplanirana otkrića koja se dogode usput. Trenuci kada tražiš jedno, pronađeš nešto sasvim drugo, a ispostavi se da je baš to trebalo da pronađeš. Upravo takve trenutke, predmete i male radosti želimo unositi u svakodnevicu. Da QL Shop bude mjesto na kojem te čeka nešto neočekivano, a baš potrebno.</p>
+        <p>Tako je nastala ideja za QL proizvodi. Ili, možda bolje rečeno, tako je jedna ideja pronašla svoj put do mene. <span class="ql-story__serendipity">Serendipity</span> je zapravo cijela filozofija našeg koncepta. Ona lijepa, pomalo neplanirana otkrića koja se dogode usput. Trenuci kada tražiš jedno, pronađeš nešto sasvim drugo, a ispostavi se da je baš to trebalo da pronađeš. Upravo takve trenutke, predmete i male radosti želimo unositi u svakodnevicu. Da QL Shop bude mjesto na kojem te čeka nešto neočekivano, a baš potrebno.</p>
         <p>U oblikovanju ove priče važnu ulogu ima dizajnerica Amina Begovac, moja prijateljica i, u ovom kreativno-dizajnerskom univerzumu, često šefica, što očekivano otvara prostor za poneku rundu dobronamjernog neslaganja i ne baš mali broj revizija. S njom dijelim ljubav prema detaljima, promišljenim idejama i inteligentno razigranom pristupu koji se provlači kroz sve što stvaramo i način na koji pišemo QL priču.</p>
         <p>Iza kulisa je i čitava mala mreža dragih ljudi koji su svojim znanjem, podrškom, sugestijama i ponekim ohrabrujućim „hajde, možeš ti to” pomogli da ova ideja dobije svoj oblik.</p>
         <p>QL Shop je mnogo više od mjesta na kojem se nešto kupuje. Želimo stvarati male stvari koje imaju smisla, bude radoznalost, olakšavaju svakodnevicu i podsjećaju nas da i običan dan može imati nešto posebno u sebi.</p>
@@ -1855,7 +1855,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
       '<div class="pd-info">' +
         '<div class="pd-heading">' +
           '<h1 class="pd-name" tabindex="-1">Kalendar: ' + esc(p.cardName) + ' 2027</h1>' +
-          '<div class="pd-purchase-card"><p class="price pd-price">' + priceLabel(p) + '</p>' +
+          '<div class="pd-purchase-card"><p class="price pd-price">' + priceLabel(p) + '</p><p class="price-note pd-price-note">PDV uključen + poštarina</p>' +
           '<div class="product-purchase" data-purchase="'+p.id+'">'+languageOptions(p.id)+'<div class="purchase-actions"><div class="purchase-quantity"><label for="product-quantity">Količina</label>'+picker(1,'product',p.name)+'</div>'+productAction(p,"pd-buy")+'</div></div></div>'  +
         "</div>" +
         '<div class="pd-sticky" hidden>' + productAction(p, "", true) + '</div>' +

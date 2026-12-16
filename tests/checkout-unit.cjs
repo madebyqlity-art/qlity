@@ -7,6 +7,9 @@ for(const value of [0,-1,1.2,'',Infinity,1000,'oops'])assert.equal(ctx.validQuan
 for(const value of [1,999,'2'])assert.equal(ctx.validQuantity(value),true);
 const entries=[{id:'kalendar-wanderlust',language:'bs',quantity:2},{id:'kalendar-wanderlust',language:'hr',quantity:1},{id:'kalendar-serenity',language:'bs',quantity:3}];
 assert.equal(ctx.totals(entries).subtotal,270);assert.equal(ctx.totals(entries).total,280);
+ctx.esc=s=>String(s);
+assert.equal(ctx.totals(entries).vat,39.23);assert.equal(ctx.totals([{id:'kalendar-wanderlust',language:'bs',quantity:1}]).vat,6.54);
+assert(ctx.breakdown(entries,true).includes('PDV 17% (uključen)</dt><dd>39,23 KM</dd>'));assert(!ctx.breakdown(entries,false).includes('vat-included'));
 store.set('qlity-korpa',JSON.stringify([...entries,entries[0],{id:'kalendar-serenity',language:'xx',quantity:1},{id:'kalendar-serenity',language:'hr',quantity:1.5},'ql-iskra']));
 assert.equal(ctx.readCart().length,3);assert.equal(ctx.readCart()[0].quantity,4);
 ctx.CONFIG.delivery.price=7.55;assert.equal(ctx.totals(entries).total,277.55);

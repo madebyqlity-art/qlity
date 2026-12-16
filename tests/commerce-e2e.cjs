@@ -18,6 +18,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await p.locator('#cart [data-quantity="kalendar-serenity:hr"][data-step="1"]').click();assert.equal(await p.locator('#cart-count').innerText(),'8');await p.keyboard.press('Escape');
  await route('narudzba');assert.equal(await p.locator('#sum-title').innerText(),'Sažetak narudžbe');assert.equal(await p.locator('[name="preuzimanje"]').count(),0);assert.equal(await p.locator('#sum-items .item').count(),4);assert.equal(await p.locator('#co-form .delivery-info').count(),0);assert(!(await p.locator('#sum-items .price-breakdown').innerText()).includes('Kurirska dostava'));
  assert((await p.locator('#sum-items .grand-total').innerText()).includes('370,00'));
+ assert.equal(await p.locator('#sum-items .vat-included dt').innerText(),'PDV 17% (uključen)');assert((await p.locator('#sum-items .vat-included dd').innerText()).includes('52,31 KM'));
  assert(!await p.locator('#f-marketing').isChecked());assert.equal(await p.locator('#co-form .co-privacy').count(),0);
  assert(await p.locator('.co-submit').isDisabled());
  assert.equal(await p.locator('#co-form select').count(),0);assert(await p.locator('[name="buyer_type"][value="individual"]').isChecked());assert(await p.locator('#f-same-delivery').isChecked());assert(await p.locator('#checkout-delivery').isHidden());assert(await p.locator('#checkout-company').isHidden());assert(await p.locator('[value="bank"]').isDisabled());assert(await p.locator('#checkout-bank').isHidden());

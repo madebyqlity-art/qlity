@@ -18,16 +18,16 @@ Both calendars require Bosanski or Hrvatski selection. Cart lines are keyed by p
 
 Edit `commerce-config.js`:
 
-- `products.wanderlust.price`: 120 KM **test value**.
-- `products.serenity.price`: 100 KM **test value**.
+- `products.wanderlust.price`: 45 KM (approved).
+- `products.serenity.price`: 45 KM (approved).
 - `delivery.price`: 10 KM **test value**; included in totals.
-- Each `temporary` flag remains true until its price is approved.
+- Product prices are approved; the delivery `temporary` flag remains true until the fee is confirmed.
 - `delivery.provider` and `delivery.estimate`: null until confirmed.
 - `bank.recipient`, `address`, `name`, `account`, `purpose`: null until confirmed.
 
 Missing business details are displayed as unconfirmed placeholders. Do not pay using this prototype. Bank details and amount have copy buttons when available. Bank-transfer orders remain unpaid pending verification. No card payment or pickup option exists.
 
-Checkout enables “Potvrdi narudžbu” when required fields are valid, then shows an in-memory sample confirmation for the chosen payment method. The confirmation clearly states that no order was sent. Bank transfer information appears only on the bank confirmation screen; incomplete account details are marked as unavailable. The preview does not clear the cart. Delivery details are cleared on reload; no personal checkout data or marketing choice is saved or sent. Prices and delivery fees are currently test values. A future backend must validate prices, inventory, payment and order references independently.
+Checkout enables “Potvrdi narudžbu” when required fields are valid, then shows an in-memory sample confirmation for the chosen payment method. The confirmation clearly states that no order was sent. Bank transfer information appears only on the bank confirmation screen; incomplete account details are marked as unavailable. The preview does not clear the cart. Delivery details are cleared on reload; no personal checkout data or marketing choice is saved or sent. Calendar prices are 45 KM each; the delivery fee is still a test value. Business quantity discounts are offered by arrangement, not calculated automatically by the public cart. A future backend must validate prices, inventory, payment and order references independently.
 
 The cookie preview remains isolated by the local server's injection marker. Real tracking is disabled in preview; regular view has no optional providers. Preview choices use `qlity-dev-consent-v1`, separate from real consent. Legal documents remain draft content with unconfirmed business details explicitly marked.
 
@@ -38,6 +38,7 @@ From this directory:
 ```sh
 node tests/consent-unit.cjs
 node tests/checkout-unit.cjs
+node tests/catalogue-unit.cjs
 QLITY_BROWSER_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node tests/browser-e2e.cjs
 QLITY_BROWSER_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node tests/commerce-e2e.cjs
 ```
@@ -46,4 +47,4 @@ The browser path is optional when Playwright's default Chromium is installed. Br
 
 ## Purchase UX update
 
-Shop and related-product cards show an image, name, price, and short description. Language and quantity controls remain on details pages, with Bosanski selected by default. The review button is disabled until all required fields are valid. The checkout has no order backend. Payment instructions use per-field copy icons; unavailable values show a dash. Company footer details were supplied by the owner. Run `node tests/shop-ux-e2e.cjs` for the discovery-card and responsive-layout regression checks.
+Shop and related-product cards show an image, name, available languages, price, and short description. Language and quantity controls remain on details pages, with Bosanski selected by default. The review button is disabled until all required fields are valid. The checkout has no order backend. Payment instructions use per-field copy icons; unavailable values show a dash. Company footer details were supplied by the owner. Run `node tests/shop-ux-e2e.cjs` for the discovery-card and responsive-layout regression checks.

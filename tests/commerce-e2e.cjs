@@ -15,29 +15,29 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await p.locator('#cart-open').click();assert.equal(await p.locator('#cart .item').count(),4);
  await p.locator('#cart [data-quantity="kalendar-serenity:hr"][data-step="1"]').click();assert.equal(await p.locator('#cart-count').innerText(),'8');await p.keyboard.press('Escape');
  await route('narudzba');assert.equal(await p.locator('#sum-title').innerText(),'Sažetak narudžbe');assert.equal(await p.locator('[name="preuzimanje"]').count(),0);assert.equal(await p.locator('#sum-items .item').count(),4);assert.equal(await p.locator('#co-form .delivery-info').count(),0);assert((await p.locator('#sum-items .price-breakdown').innerText()).includes('Kurirska dostava'));
- assert((await p.locator('#sum-items .grand-total').innerText()).includes('870,00'));
+ assert((await p.locator('#sum-items .grand-total').innerText()).includes('370,00'));
  assert(!await p.locator('#f-marketing').isChecked());assert.equal(await p.locator('#co-form .co-privacy').count(),0);
  assert(await p.locator('.co-submit').isDisabled());
  await fill();await p.locator('#f-email').fill('invalid');assert(await p.locator('.co-submit').isDisabled());await p.locator('#f-email').fill('test@example.invalid');
  const qty=p.locator('#sum-items [data-quantity-input="kalendar-wanderlust:bs"]');
  for(const invalid of ['0','-1','1.5','1000']){await qty.fill(invalid);await qty.press('Tab');assert.equal(await qty.inputValue(),'2');}
- await p.locator('#sum-items [data-quantity="kalendar-wanderlust:bs"][data-step="1"]').click();assert.equal(await p.locator('#f-ime').inputValue(),'Test Korisnik');assert((await p.locator('#sum-items .grand-total').innerText()).includes('990,00'));
+ await p.locator('#sum-items [data-quantity="kalendar-wanderlust:bs"][data-step="1"]').click();assert.equal(await p.locator('#f-ime').inputValue(),'Test Korisnik');assert((await p.locator('#sum-items .grand-total').innerText()).includes('415,00'));
  await p.locator('[name="payment"][value="bank"]').check();assert.equal(await p.locator('#bank-info').count(),0);
- await p.locator('#sum-items [data-remove="kalendar-serenity:hr"]').click();assert.equal(await p.locator('#sum-items .item').count(),3);assert((await p.locator('#sum-items .grand-total').innerText()).includes('790,00'));
+ await p.locator('#sum-items [data-remove="kalendar-serenity:hr"]').click();assert.equal(await p.locator('#sum-items .item').count(),3);assert((await p.locator('#sum-items .grand-total').innerText()).includes('325,00'));
  await p.locator('[name="payment"][value="cod"]').check();assert.equal(await p.locator('#bank-info').count(),0);await p.locator('[name="payment"][value="bank"]').check();
  assert.equal(await p.locator('.co-preview-note').count(),0);
  await p.locator('#f-marketing').check();await p.evaluate(()=>{document.activeElement.blur();scrollTo(0,0)});await p.screenshot({path:'/tmp/qlity-checkout-desktop.png',fullPage:true});
  assert(await p.locator('.co-submit').isEnabled());
  assert.equal(await p.locator('.co-submit').innerText(),'Potvrdi narudžbu');
  await p.locator('.co-submit').click();await p.waitForURL('**/#pregled-narudzbe');assert.equal(await p.locator('.confirmation h1').innerText(),'Hvala na narudžbi.');assert.equal(await p.locator('.confirmation__message').innerText(),'Tvoja narudžba je zaprimljena. Za nastavak obrade potrebno je izvršiti uplatu.');assert((await p.locator('.confirmation__sample-label').innerText()).includes('narudžba nije poslana'));assert.equal(await p.locator('.confirmation .confirmation-item').count(),0);assert.equal(await p.locator('.confirmation .grand-total').count(),0);assert.equal(await p.locator('#cart-count').innerText(),'7');
- assert.equal(await p.locator('.review-delivery').count(),0);assert(await p.locator('.review-bank .bank-instructions').isVisible());assert((await p.locator('.review-bank').innerText()).includes('790,00 KM'));assert.equal(await p.locator('.review-bank__note').count(),0);assert(!(await p.evaluate(()=>JSON.stringify({...localStorage}))).includes('test@example'));
+ assert.equal(await p.locator('.review-delivery').count(),0);assert(await p.locator('.review-bank .bank-instructions').isVisible());assert((await p.locator('.review-bank').innerText()).includes('325,00 KM'));assert.equal(await p.locator('.review-bank__note').count(),0);assert(!(await p.evaluate(()=>JSON.stringify({...localStorage}))).includes('test@example'));
  await p.locator('a[href="#pocetna"]').last().click();assert.equal(new URL(p.url()).hash,'#pocetna');await route('narudzba');assert.equal(await p.locator('#f-ime').inputValue(),'Test Korisnik');assert(await p.locator('[name="payment"][value="bank"]').isChecked());assert(await p.locator('.co-submit').isEnabled());
  await p.locator('[name="payment"][value="cod"]').check();await p.locator('.co-submit').click();await p.waitForURL('**/#pregled-narudzbe');assert.equal(await p.locator('.confirmation__message').innerText(),'Tvoja narudžba je zaprimljena.');assert.equal(await p.locator('.review-bank').count(),0);
  await p.reload();assert((await p.locator('h1').innerText()).includes('nije dostupan'));
  await route('narudzba');assert(await p.locator('.co-submit').isDisabled());
  await p.evaluate(()=>localStorage.setItem('qlity-korpa','[]'));await p.reload();
  for(const width of [320,390,768,1440]){
-   await p.setViewportSize({width,height:900});await add('kalendar-wanderlust','bs');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(width<=390){assert.equal(await p.locator('.pd-purchase-card').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(239, 231, 222)');assert(await p.locator('.pd-purchase-card .pd-price').isVisible());await p.evaluate(()=>scrollTo(0,1200));await p.locator('.pd-sticky').waitFor({state:'visible'});assert((await p.locator('.pd-sticky .btn').innerText()).includes('Dodaj u korpu • 120KM'));}
+   await p.setViewportSize({width,height:900});await add('kalendar-wanderlust','bs');assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(width<=390){assert.equal(await p.locator('.pd-purchase-card').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(239, 231, 222)');assert(await p.locator('.pd-purchase-card .pd-price').isVisible());await p.evaluate(()=>scrollTo(0,1200));await p.locator('.pd-sticky').waitFor({state:'visible'});assert((await p.locator('.pd-sticky .btn').innerText()).includes('Dodaj u korpu • 45KM'));}
    await route('narudzba');await p.locator('[value="bank"]').check();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    if(width===390)await p.screenshot({path:'/tmp/qlity-checkout-mobile.png',fullPage:true});
    await p.locator('#sum-items [data-remove]').first().click();assert(await p.locator('#app [data-go-shop]').isVisible());

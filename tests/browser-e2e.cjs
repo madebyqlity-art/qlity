@@ -12,7 +12,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   const accept=p.locator('#cookie-banner [data-cookie-accept]'),reject=p.locator('#cookie-banner [data-cookie-reject]');
   await p.goto(base);await p.waitForSelector('.hero');await p.waitForTimeout(900);
   assert(!await banner.isVisible());assert.equal(await c.cookies().then(x=>x.length),0);
-  await footer.click();assert(await dialog.isVisible());assert(await p.locator('#cookie-analytics').isDisabled());assert(await p.locator('#cookie-marketing').isDisabled());await p.keyboard.press('Escape');assert(!await dialog.isVisible());assert(await footer.evaluate(e=>document.activeElement===e));
+  await footer.click();assert(await dialog.isVisible());assert(!await dialog.locator('button[type=submit]').isVisible());assert(await dialog.locator('.icon-btn--close').isVisible());assert(await p.locator('#cookie-analytics').isDisabled());assert(await p.locator('#cookie-marketing').isDisabled());await p.keyboard.press('Escape');assert(!await dialog.isVisible());assert(await footer.evaluate(e=>document.activeElement===e));
   const preview=base+'?cookie-preview=1';
   await p.goto(preview+'&reset=1');await p.waitForTimeout(900);assert(await banner.isVisible());assert.equal(await p.evaluate(()=>QLConsent.isAllowed('analytics')),false);
   await reject.click();assert(!await banner.isVisible());await p.reload();await p.waitForTimeout(900);assert(!await banner.isVisible());await footer.click();assert(!await p.locator('#cookie-analytics').isChecked());assert(!await p.locator('#cookie-marketing').isChecked());

@@ -215,6 +215,7 @@ button { font: inherit; color: inherit; }
 
 .icon-btn { position: relative; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; color: var(--ink); transition: background-color .2s var(--ease); }
 .icon-btn:hover { background: rgba(109, 95, 82, .1); }
+.icon-btn--close { border: 1px solid var(--line-strong); }
 .icon-btn--close::before, .icon-btn--close::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 1.5px; border-radius: 2px; background: currentColor; }
 .icon-btn--close::before { transform: translate(-50%, -50%) rotate(45deg); }
 .icon-btn--close::after { transform: translate(-50%, -50%) rotate(-45deg); }
@@ -657,7 +658,7 @@ body:has(.hero--abstract) { background-color: var(--accent); }
   display: inline-block;
   color: var(--accent);
 }
-.hero--abstract .dot { color: inherit; }
+.hero--abstract .dot { color: #131313; }
 .hero--abstract .hero__body {
   margin-top: 36px;
   padding-top: 0;
@@ -793,10 +794,10 @@ h1, h2, h3, h4, h5, h6, .acc__btn {
 .photo-expand:hover .photo-cue, .photo-expand:focus-visible .photo-cue { opacity: 1; }
 .photo-expand:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
 @media (hover: none) { .photo-cue { opacity: 1; } }
-.photo-dialog { width: min(1100px, 94vw); max-height: 94dvh; padding: 48px 16px 16px; border: 0; border-radius: 20px; background: var(--cream); }
+.photo-dialog { width: min(1100px, 94vw); max-height: 94dvh; padding: 64px 16px 16px; border: 0; border-radius: 20px; background: var(--cream); }
 .photo-dialog::backdrop { background: rgba(25, 22, 20, .75); }
 .photo-dialog img { width: 100%; height: auto; max-height: 78dvh; object-fit: contain; }
-.photo-close { position: absolute; right: 16px; top: 12px; border: 0; background: transparent; color: var(--ink); font: 500 1rem var(--font-body); padding: 4px 8px; cursor: pointer; }
+.photo-close { position: absolute; right: 16px; top: 12px; }
 
 /* Shop: warm atmosphere, quieter cards. */
 .shop-page { position: relative; isolation: isolate; overflow: hidden; background: var(--cream); }
@@ -1588,10 +1589,8 @@ body:has(.closing) .site-footer { margin-top: -56px; }
     var t=totals(list);
     var deliveryLabel='Dostava';
     if(showDeliveryDetails){
-      var detail='Kurirska dostava';
-      if(CONFIG.delivery.provider)detail+=' · '+esc(CONFIG.delivery.provider);
-      if(CONFIG.delivery.estimate)detail+=' · '+esc(CONFIG.delivery.estimate);
-      deliveryLabel+='<small>'+detail+'</small>';
+      var detail=[CONFIG.delivery.provider,CONFIG.delivery.estimate].filter(Boolean).map(esc).join(' · ');
+      if(detail)deliveryLabel+='<small>'+detail+'</small>';
     }
     return '<dl class="price-breakdown"><div><dt>Međuzbir</dt><dd>'+money(t.subtotal)+'</dd></div><div><dt>'+deliveryLabel+'</dt><dd>'+money(t.delivery)+'</dd></div><div class="grand-total"><dt>Ukupno</dt><dd>'+money(t.total)+'</dd></div></dl>';
   }
@@ -1767,10 +1766,10 @@ body:has(.closing) .site-footer { margin-top: -56px; }
   function pageReview() {
     if(!lastOrder)return '<div class="page"><div class="wrap confirmation"><h1 tabindex="-1">Pregled narudžbe nije dostupan</h1><p>Podaci za pregled čuvaju se samo dok je ova stranica otvorena.</p><a class="btn btn--secondary" href="#narudzba">Nazad na narudžbu</a></div></div>';
     var bankPayment=lastOrder.payment==='bank';
-    var message=bankPayment?'Tvoja narudžba je zaprimljena. Za nastavak obrade potrebno je izvršiti uplatu.':'Tvoja narudžba je zaprimljena.';
-    return '<div class="page"><div class="wrap confirmation confirmation--sample"><p class="confirmation__sample-label">Primjer potvrde — narudžba nije poslana</p><header class="confirmation__header"><h1 tabindex="-1">Hvala na narudžbi.</h1><p class="confirmation__message">'+message+'</p></header>'+
+    var message=bankPayment?'Za nastavak obrade potrebno je izvršiti uplatu.':'Pregled narudžbe je pripremljen.';
+    return '<div class="page"><div class="wrap confirmation confirmation--sample"><header class="confirmation__header"><h1 tabindex="-1">Hvala na narudžbi.</h1><p class="confirmation__message">'+message+'</p><p class="confirmation__notice">Narudžba nije poslana. '+(bankPayment?'Uplatu izvrši tek nakon potvrde narudžbe.':'')+'</p></header>'+
       (bankPayment?'<section class="review-bank" aria-label="Podaci za uplatu">'+paymentInstructions(lastOrder)+'</section>':'')+
-      '<a class="btn btn--secondary" href="#pocetna">Nazad na početnu</a></div></div>';
+      '<a class="btn btn--secondary" href="#home">Nazad na Home</a></div></div>';
   }
 
   var accOpen = [true, false, false];
@@ -1789,7 +1788,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
     return '<ul class="acc__list">' +
       '<li><strong>Format:</strong> stolni kalendar</li>' +
       '<li><strong>Sadržaj:</strong> 12 ilustriranih kartica – za svaki mjesec po jedna</li>' +
-      '<li><strong>Dimenzije:</strong> 220x148 mm</li>' +
+      '<li><strong>Dimenzije:</strong> 220 x 148 mm</li>' +
       '<li><strong>Materijal:</strong> 300g papir, kunsdruck matt</li>' +
       '<li><strong>Štampa:</strong> kolor 4/4</li>' +
       '<li><strong>Postolje:</strong> drveni stalak, 150 × 30 × 50 mm</li>' +
@@ -1923,6 +1922,8 @@ body:has(.closing) .site-footer { margin-top: -56px; }
       if(!cart.length)return;
       checkoutDraft=Object.fromEntries(new FormData(form).entries());
       lastOrder={items:cart.map(function(i){return Object.assign({},i);}),totals:totals(cart),payment:checkoutDraft.payment,delivery:{ime:checkoutDraft.ime,email:checkoutDraft.email,telefon:checkoutDraft.telefon,ulica:checkoutDraft.ulica,grad:checkoutDraft.grad,postanski:checkoutDraft.postanski,napomena:checkoutDraft.napomena||''},status:'preview'};
+      checkoutDraft=null;
+      clearCart();
       location.hash='pregled-narudzbe';
     });
     form.addEventListener('input',function(e){if(submitted&&e.target.closest('.field')){validateField(e.target);if(!form.querySelector('[aria-invalid="true"]'))document.getElementById('checkout-status').textContent='';}});
@@ -1952,7 +1953,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
   function parseRoute() {
     var h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
     if(h==="ql-iskra")h="kalendar-wanderlust"; if(h==="ql-nit")h="kalendar-serenity"; if(h==="hvala")h="pregled-narudzbe";
-    if (h === "" || h === "pocetna") return "home";
+    if (h === "" || h === "pocetna" || h === "home") return "home";
     if (h === "shop" || h === "narudzba" || h === "pregled-narudzbe" || byId(h) || window.QL_PRIVACY_CONTENT.has(h)) return h;
     return "home";
   }
@@ -2223,7 +2224,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
 })();
 </script>
 <dialog class="photo-dialog" id="photo-dialog" aria-label="Fotografija proizvoda">
-<button type="button" class="photo-close" autofocus>Zatvori ✕</button>
+<button type="button" class="icon-btn icon-btn--close photo-close" aria-label="Zatvori fotografiju" autofocus></button>
 <img alt="">
 </dialog>
 <script>
@@ -2258,7 +2259,7 @@ body:has(.closing) .site-footer { margin-top: -56px; }
   </div>
 </aside>
 <dialog class="cookie-dialog" id="cookie-preferences" aria-labelledby="cookie-preferences-title" aria-describedby="cookie-info">
-  <div class="cookie-dialog__top"><h2 id="cookie-preferences-title">Postavke kolačića</h2><button type="button" data-cookie-close class="cookie-dialog__close" aria-label="Zatvori postavke">×</button></div>
+  <div class="cookie-dialog__top"><h2 id="cookie-preferences-title">Postavke kolačića</h2><button type="button" data-cookie-close class="icon-btn icon-btn--close cookie-dialog__close" aria-label="Zatvori postavke"></button></div>
   <p>Odaberite koje kategorije želite dozvoliti. Izbor možete promijeniti u bilo kojem trenutku.</p>
   <p id="cookie-info" class="cookie-info"></p>
   <form>

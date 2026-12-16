@@ -36,7 +36,8 @@ function refresh(){
  document.getElementById('cookie-info').textContent=preview?'Razvojni pregled: sve tehnologije su simulirane. Nema stvarnog praćenja, a izabrane postavke čuvaju se odvojeno od redovnih postavki.':providers.size?'Opcionalne tehnologije pokreću se samo nakon vašeg izbora. Isključivanjem kategorije zaustavljaju se povezane tehnologije i pokreće njihovo čišćenje.':'Trenutno nema aktivnih analitičkih ni marketinških tehnologija. Opcionalne kategorije su onemogućene dok ne postoje konkretni pružaoci usluga. Trenutno nije potrebno sačuvati izbor.';
  const noOptional=providers.size===0;
  for(const b of panel.querySelectorAll?.('[data-cookie-accept], [data-cookie-reject]')||[])b.hidden=noOptional;
- const submit=panel.querySelector('button[type=submit]');if(submit)submit.textContent=noOptional?'Zatvori':'Sačuvaj postavke';
+ const submit=panel.querySelector('button[type=submit]');if(submit)submit.hidden=noOptional;
+ const actions=panel.querySelector('.cookie-actions');if(actions)actions.hidden=noOptional;
  if(preview){
   const state=document.getElementById('cookie-preview-state');
   if(state)state.textContent=decision?'Simulacija: '+(decision.analytics?'analitika dozvoljena':'analitika blokirana')+' · '+(decision.marketing?'marketing dozvoljen':'marketing blokiran')+'.':'Simulacija: nema prethodnog izbora.';

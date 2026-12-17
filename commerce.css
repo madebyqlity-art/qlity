@@ -370,6 +370,6 @@ body:has(.closing){background:var(--cream)}
 .pd .pd-purchase-card .pd-price-note { margin: 0 0 22px; font-size: .875rem; }
 .price-breakdown .vat-included { font-size: .875rem; }
 
-/* Sacramento – SIL Open Font License 1.1; the story's single handwritten word. */
-@font-face { font-family: "Sacramento"; src: url("fonts/Sacramento-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
-.ql-story__serendipity { font-family: "Sacramento", var(--font-body); font-size: 1.35em; font-weight: 400; line-height: 1; }
+/* Marck Script – SIL Open Font License 1.1; the story's single handwritten word. */
+@font-face { font-family: "Marck Script"; src: url("fonts/MarckScript-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+.ql-story__serendipity { font-family: "Marck Script", var(--font-body); font-size: 1.1875em; font-weight: 400; line-height: 1; }

@@ -81,17 +81,63 @@ const cookie=[
 ['Izmjene',p('Društvo može izmijeniti ovu Politiku kolačića. Važeća verzija uvijek je objavljena u web shopu.')+p('Sarajevo, 17.12.2026. godine<br>Qlity d.o.o. Sarajevo<br>Direktor: Amna Tuzović')]
 ];
 const terms=[
-['Opće informacije',p('Ovi uslovi opisuju kupovinu QLITY proizvoda. Trgovac: '+P('registrovani naziv, sjedište, JIB i kontakt')+'.')],
-['Proizvodi i cijene',p('Opisi i cijene prikazani su na stranicama proizvoda. Cijene su izražene u KM (BAM). '+P('potvrditi cijene, porezni status, ukupnu cijenu i eventualne troškove dostave prije zaključivanja ugovora')+'.')],
-['Proces naručivanja',p('Kupac bira kalendar, obavezni jezik i količinu, pregledava korpu, unosi podatke za kurirsku dostavu i bira pouzeće ili uplatu na račun. Sažetak prikazuje međuzbir, dostavu i ukupan iznos. '+P('način potvrde, dostupnost proizvoda, trenutak sklapanja ugovora, potvrda na trajnom mediju')+'.')],
-['Način plaćanja',p('Predviđene su dvije mogućnosti: plaćanje pouzećem prilikom kurirske dostave ili uplata na račun prije slanja. Uplata na račun nije automatski označena kao plaćena; potrebna je provjera prije otpreme. '+P('primalac uplate, adresa, banka, broj transakcijskog računa, svrha uplate, reference i uslovi plaćanja')+'.')],
-['Kurirska dostava',p('Predviđena je isključivo kurirska dostava. Ukupan iznos uključuje dostavu. '+P('naziv kurirske službe, naknada dostave, područje dostave, procijenjeni rok i uslovi isporuke')+'.')],
-['Otkazivanje narudžbe',p('Kupac će moći kontaktirati trgovca radi otkazivanja. Kod ugovora na daljinu mogu se primjenjivati zakonska prava na odustanak, uključujući rokove i izuzetke propisane zakonom. '+P('tačan postupak, rokovi, obavijesti i zakonska primjenjivost za konkretne proizvode')+'.')],
-['Reklamacije i povrat',p('Kupac zadržava zakonska prava u slučaju nedostatka ili kada je primjenjivo odustajanje od kupovine na daljinu. '+P('kontakt za reklamacije, postupak, rokovi, troškovi povrata i način povrata novca uz pravnu provjeru')+'. Za informacije: '+consumer+'.')],
-['Kontakt informacije',p('Podrška: '+P('potvrđeni broj telefona, e-mail i adresa')+'.')],
-['Završne odredbe',p('Datum odobrenja: '+P('datum')+'. '+link('#politika-privatnosti','Politika privatnosti')+'.')]
+['Uvodne odredbe',p('Qlity d.o.o. Sarajevo – internet trgovina www.qlity.ba. Važi od 17.12.2026. godine.')+p('Ovi Opšti uslovi korištenja i kupovine (u daljem tekstu: Uslovi) uređuju korištenje internet trgovine www.qlity.ba (u daljem tekstu: web shop) i prava i obaveze kupaca i prodavca – društva Qlity d.o.o. Sarajevo, sa sjedištem na adresi ul. Envera Šehovića br. 34, 71000 Sarajevo (Novo Sarajevo), upisanog u sudski registar Općinskog suda u Sarajevu pod MBS 65-01-0716-20, JIB 4202828940003 (u daljem tekstu: Prodavac).')+p('Na odnose između Prodavca i kupaca primjenjuju se ovi Uslovi i važeći propisi Bosne i Hercegovine, a naročito Zakon o zaštiti potrošača u Bosni i Hercegovini („Službeni glasnik BiH“, br. 25/06 i 88/15), Zakon o obligacionim odnosima i Zakon o zaštiti ličnih podataka („Službeni glasnik BiH“, broj 12/25).')+p('Korištenjem web shopa, registracijom ili naručivanjem proizvoda kupac potvrđuje da je pročitao, razumio i prihvatio ove Uslove. Uslovi su sastavni dio svakog ugovora o kupoprodaji zaključenog putem web shopa.')],
+['Kupac',p('Kupac može biti punoljetno i poslovno sposobno fizičko lice ili pravno lice. Kupac je odgovoran za tačnost podataka koje unosi prilikom registracije i naručivanja; Prodavac ne odgovara za greške u isporuci nastale zbog netačnih ili nepotpunih podataka.')],
+['Proizvodi i cijene',ul([
+'Putem web shopa Prodavac prodaje kalendare i kartice (u daljem tekstu: proizvodi) i nudi termine za usluge psihološke podrške (konsultacije), u skladu sa tačkom 7. ovih Uslova. Proizvodi su dostupni do isteka zaliha.',
+'Cijene su izražene u konvertibilnim markama (KM) i uključuju porez na dodatu vrijednost (PDV). Troškovi dostave prikazuju se posebno, prije potvrde narudžbe.',
+'Za narudžbu važi cijena istaknuta u trenutku potvrde narudžbe. Prodavac može mijenjati cijene, ali izmjena ne utiče na već potvrđene narudžbe.',
+'Fotografije i opisi proizvoda su informativnog karaktera. Prodavac nastoji da budu tačni, ali su moguće manje razlike u boji ili izgledu, kao i tehničke greške u prikazu. U slučaju očigledne greške u cijeni Prodavac će kupca obavijestiti prije isporuke, a kupac može odustati od narudžbe bez troškova.'
+])],
+['Registracija i naručivanje',ul([
+'Kupovina je moguća bez registracije korisničkog naloga, unosom podataka potrebnih za obradu i dostavu narudžbe.',
+'Kupac bira proizvode i dodaje ih u korpu, u kojoj može mijenjati količinu ili ukloniti proizvode.',
+'Kupac unosi podatke za dostavu i fakturisanje, bira način dostave i plaćanja te potvrđuje narudžbu klikom na dugme za potvrdu narudžbe.',
+'Prije potvrde kupcu se prikazuju ukupna cijena sa PDV-om, troškovi dostave, način plaćanja i rok isporuke.',
+'Nakon potvrde narudžbe kupac na e-mail adresu dobija potvrdu narudžbe sa sadržajem narudžbe i ovim Uslovima. Ugovor o kupoprodaji smatra se zaključenim kada kupac primi potvrdu narudžbe.'
+])],
+['Načini plaćanja',ul([
+'Proizvodi se plaćaju pouzećem – gotovinom kuriru prilikom preuzimanja pošiljke. Iznos za plaćanje jednak je ukupnoj cijeni iz potvrde narudžbe (cijena proizvoda i troškovi dostave).',
+'Usluge psihološke podrške plaćaju se uplatom na transakcijski račun Prodavca prije ili nakon termina po dogovoru sa klijentom.',
+'Online plaćanje platnim karticama trenutno nije omogućeno. Ako se uvede, način plaćanja i pravila o sigurnosti plaćanja biće objavljeni u web shopu.',
+'Račun se kupcu dostavlja uz pošiljku i/ili elektronski na e-mail adresu.'
+])],
+['Dostava',ul([
+'Dostava se vrši na adresu koju je kupac naveo, putem kurirske službe Express One d.o.o., na teritoriji Bosne i Hercegovine. Dostava izvan Bosne i Hercegovine trenutno nije omogućena; o njenom uvođenju kupci će biti obaviješteni u web shopu.',
+'Rok isporuke je 5 radnih dana od potvrde narudžbe, a najkasnije 15 dana od narudžbe. Ako Prodavac ne može isporučiti proizvod u tom roku, o tome obavještava kupca i, ako je kupac već izvršio plaćanje, vraća plaćeni iznos najkasnije u roku od 15 dana.',
+'Troškovi dostave iznose 11 KM po pošiljci.',
+'Nakon otpreme kupac dobija obavještenje o otpremi, a po mogućnosti i broj za praćenje pošiljke.',
+'Kupac je dužan prilikom preuzimanja pregledati pošiljku. Ako je ambalaža vidno oštećena, kupac može odbiti preuzimanje ili sa kurirom sačiniti zapisnik o oštećenju.'
+])],
+['Usluge psihološke podrške (konsultacije)',ul([
+'Prodavac putem web shopa omogućava zakazivanje konsultacija psihološke podrške. Konsultacije pruža Amna Tuzović, geštalt psihoterapeut pod supervizijom, putem video poziva.',
+'Termin se zakazuje putem alata za zakazivanje Calendly, unosom imena, e-mail adrese i odabirom termina. Prilikom zakazivanja korisnik ne unosi podatke o svom zdravstvenom stanju niti razlogu dolaska.',
+'Prva konsultacija u trajanju od 20 minuta je besplatna.',
+'Korisnik može otkazati ili pomjeriti termin najkasnije 24 sata prije zakazanog termina, putem linka iz potvrde zakazivanja ili na e-mail Prodavca.',
+'Konsultacije nisu zamjena za hitnu medicinsku ili psihijatrijsku pomoć. U hitnim slučajevima korisnik se treba obratiti hitnoj medicinskoj pomoći (124) ili najbližoj zdravstvenoj ustanovi.',
+'Sve informacije koje korisnik iznese tokom konsultacija smatraju se strogo povjerljivim i obrađuju se samo uz izričitu saglasnost korisnika, u skladu sa Politikom privatnosti.',
+'Usluge pruža samo punoljetnim licima, osim ako roditelj ili staratelj zakaže termin za maloljetno lice i da saglasnost.'
+])],
+['Pravo na odustanak od ugovora',p('Kupac koji je potrošač ima pravo da u roku od 15 dana od dana prijema proizvoda, bez navođenja razloga, odustane od ugovora zaključenog putem web shopa. Kod usluge konsultacija rok od 15 dana teče od zakazivanja termina; ako je konsultacija, na zahtjev korisnika, održana prije isteka tog roka, korisnik nakon održane konsultacije nema pravo na odustanak. Detaljna pravila nalaze se u dokumentu „Povrat proizvoda i reklamacije“, koji je sastavni dio ovih Uslova.')],
+['Reklamacije',p('Kupac ima pravo na reklamaciju proizvoda sa nedostatkom u skladu sa Zakonom o zaštiti potrošača u Bosni i Hercegovini, na način opisan u dokumentu „Povrat proizvoda i reklamacije“.')],
+['Newsletter',p('Kupac se može prijaviti na newsletter davanjem saglasnosti (označavanjem polja za prijavu i potvrdom putem linka poslanog na e-mail). Odjava je moguća u svakom trenutku putem linka u svakom newsletteru ili na e-mail Prodavca. Newsletter se šalje putem servisa Brevo.')],
+['Zaštita ličnih podataka',p('Prodavac obrađuje lične podatke kupaca i korisnika usluga u skladu sa Zakonom o zaštiti ličnih podataka („Službeni glasnik BiH“, broj 12/25), Politikom privatnosti i Politikom kolačića objavljenim u web shopu.')],
+['Intelektualno vlasništvo',p('Sadržaj web shopa (tekstovi, fotografije, logotipi, dizajn) zaštićen je propisima o autorskom i srodnim pravima i ne smije se kopirati, mijenjati ili koristiti u komercijalne svrhe bez prethodne pisane saglasnosti Prodavca, osim kada su prava trećih lica (proizvođača) drugačije uređena.')],
+['Odgovornost i pristup web shopu',ul([
+'Prodavac ne odgovara za privremenu nedostupnost web shopa zbog održavanja, tehničkih smetnji ili okolnosti izvan njegove kontrole, niti za sadržaj drugih internet stranica na koje vode linkovi.',
+'Prodavac može ograničiti ili onemogućiti pristup korisniku koji zloupotrebljava web shop (lažne narudžbe, manipulacija sistemom, neželjene poruke i sl.).',
+'Ova ograničenja ne isključuju niti ograničavaju prava kupca koja mu kao potrošaču pripadaju po zakonu.'
+])],
+['Izmjene Uslova',p('Prodavac može mijenjati ove Uslove. Izmjene stupaju na snagu objavljivanjem u web shopu i ne odnose se na narudžbe potvrđene prije objave izmjena.')],
+['Rješavanje sporova',p('Sporove Prodavac i kupac nastoje riješiti sporazumno. Kupac se može obratiti i nadležnom organu za zaštitu potrošača ili udruženju potrošača. Za sporove je nadležan stvarno nadležni sud u Sarajevu, osim ako je za potrošača zakonom propisana drugačija nadležnost. Primjenjuje se pravo Bosne i Hercegovine.')],
+['Kontakt',ul([
+'Qlity d.o.o. Sarajevo, ul. Envera Šehovića br. 34, 71000 Sarajevo (Novo Sarajevo)',
+'E-mail: amna.tuzovic@qlity.ba',
+'Telefon: 062 692 100',
+'Web: www.qlity.ba'
+])+p('Sarajevo, 17.12.2026. godine<br>Qlity d.o.o. Sarajevo<br>Direktor: Amna Tuzović')]
 ];
-const pages={'politika-privatnosti':['Politika privatnosti',privacy],'politika-kolacica':['Politika kolačića',cookie],'uslovi-kupovine':['Uslovi kupovine',terms]};
+const pages={'politika-privatnosti':['Politika privatnosti',privacy],'politika-kolacica':['Politika kolačića',cookie],'uslovi-kupovine':['Opšti uslovi korištenja i kupovine',terms]};
 window.QL_PRIVACY_CONTENT={has:key=>Object.prototype.hasOwnProperty.call(pages,key),title:key=>pages[key][0],render:key=>{
 const [title,sections]=pages[key];
 return '<article class="legal-page"><a class="co-back" href="#shop">← Nazad na shop</a><h1 tabindex="-1">'+title+'</h1><nav class="legal-index" aria-label="Pravna dokumentacija">'+Object.keys(pages).filter(k=>k!==key).map(k=>link('#'+k,pages[k][0])).join('')+'</nav>'+sections.map(([t,b],i)=>section(i+1,t,b)).join('')+'</article>';

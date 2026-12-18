@@ -118,8 +118,8 @@ const terms=[
 'Sve informacije koje korisnik iznese tokom konsultacija smatraju se strogo povjerljivim i obrađuju se samo uz izričitu saglasnost korisnika, u skladu sa Politikom privatnosti.',
 'Usluge pruža samo punoljetnim licima, osim ako roditelj ili staratelj zakaže termin za maloljetno lice i da saglasnost.'
 ])],
-['Pravo na odustanak od ugovora',p('Kupac koji je potrošač ima pravo da u roku od 15 dana od dana prijema proizvoda, bez navođenja razloga, odustane od ugovora zaključenog putem web shopa. Kod usluge konsultacija rok od 15 dana teče od zakazivanja termina; ako je konsultacija, na zahtjev korisnika, održana prije isteka tog roka, korisnik nakon održane konsultacije nema pravo na odustanak. Detaljna pravila nalaze se u dokumentu „Povrat proizvoda i reklamacije“, koji je sastavni dio ovih Uslova.')],
-['Reklamacije',p('Kupac ima pravo na reklamaciju proizvoda sa nedostatkom u skladu sa Zakonom o zaštiti potrošača u Bosni i Hercegovini, na način opisan u dokumentu „Povrat proizvoda i reklamacije“.')],
+['Pravo na odustanak od ugovora',p('Kupac koji je potrošač ima pravo da u roku od 15 dana od dana prijema proizvoda, bez navođenja razloga, odustane od ugovora zaključenog putem web shopa. Kod usluge konsultacija rok od 15 dana teče od zakazivanja termina; ako je konsultacija, na zahtjev korisnika, održana prije isteka tog roka, korisnik nakon održane konsultacije nema pravo na odustanak. Detaljna pravila nalaze se u dokumentu '+link('#povrat-proizvoda-i-reklamacije','Povrat proizvoda i reklamacije')+', koji je sastavni dio ovih Uslova.')],
+['Reklamacije',p('Kupac ima pravo na reklamaciju proizvoda sa nedostatkom u skladu sa Zakonom o zaštiti potrošača u Bosni i Hercegovini, na način opisan u dokumentu '+link('#povrat-proizvoda-i-reklamacije','Povrat proizvoda i reklamacije')+'.')],
 ['Newsletter',p('Kupac se može prijaviti na newsletter davanjem saglasnosti (označavanjem polja za prijavu i potvrdom putem linka poslanog na e-mail). Odjava je moguća u svakom trenutku putem linka u svakom newsletteru ili na e-mail Prodavca. Newsletter se šalje putem servisa Brevo.')],
 ['Zaštita ličnih podataka',p('Prodavac obrađuje lične podatke kupaca i korisnika usluga u skladu sa Zakonom o zaštiti ličnih podataka („Službeni glasnik BiH“, broj 12/25), Politikom privatnosti i Politikom kolačića objavljenim u web shopu.')],
 ['Intelektualno vlasništvo',p('Sadržaj web shopa (tekstovi, fotografije, logotipi, dizajn) zaštićen je propisima o autorskom i srodnim pravima i ne smije se kopirati, mijenjati ili koristiti u komercijalne svrhe bez prethodne pisane saglasnosti Prodavca, osim kada su prava trećih lica (proizvođača) drugačije uređena.')],
@@ -137,9 +137,39 @@ const terms=[
 'Web: www.qlity.ba'
 ])+p('Sarajevo, 17.12.2026. godine<br>Qlity d.o.o. Sarajevo<br>Direktor: Amna Tuzović')]
 ];
-const pages={'politika-privatnosti':['Politika privatnosti',privacy],'politika-kolacica':['Politika kolačića',cookie],'uslovi-kupovine':['Opšti uslovi korištenja i kupovine',terms]};
+
+const returns=[
+['Pravo na odustanak od ugovora (povrat bez navođenja razloga)',p('Qlity d.o.o. Sarajevo – internet trgovina www.qlity.ba. Važi od: 17.12.2026. godine.')+ul([
+'Kupac koji je potrošač može u roku od 15 dana od dana prijema proizvoda odustati od kupovine bez navođenja razloga i bez troškova, osim troška vraćanja proizvoda.',
+'Odustanak se izjavljuje pisanim putem na e-mail shop@qlity.ba ili na adresu Prodavca, uz navođenje broja narudžbe. Kupac može koristiti Obrazac za odustanak koji je priložen uz ovaj dokument.',
+'Proizvod se vraća neoštećen, u originalnom pakovanju i sa pripadajućom dokumentacijom, najkasnije u roku od 15 dana od izjave o odustanku.',
+'Prodavac vraća plaćeni iznos, uključujući troškove prvobitne dostave, bez odgađanja, a najkasnije u roku od 15 dana od prijema pisanog obavještenja o odustanku. Budući da se plaćanje vrši pouzećem, povrat se vrši uplatom na transakcijski račun koji kupac navede u izjavi o odustanku. Prodavac može zadržati povrat novca dok ne primi vraćeni proizvod.',
+'Ako je vrijednost proizvoda umanjena zbog rukovanja koje prelazi ono što je potrebno da se utvrde njegova svojstva i funkcionalnost, kupac odgovara za umanjenje vrijednosti.'
+])],
+['Izuzeci od prava na odustanak',p('Pravo na odustanak ne postoji za:')+ul([
+'Kalendare, kartice i druge proizvode izrađene po posebnoj narudžbi ili specifikaciji kupca, odnosno personalizovane proizvode (npr. sa imenom, fotografijom ili tekstom kupca).',
+'Proizvode koji se zbog svoje prirode ne mogu vratiti ili koji brzo propadaju ili im ubrzo ističe rok upotrebe.',
+'Zapečaćene proizvode koji nisu pogodni za vraćanje iz higijenskih ili zdravstvenih razloga, ako je pečat otvoren nakon isporuke.',
+'Audio i video zapise i računarske programe, ako ih je kupac otpakovao ili upotrijebio.',
+'Usluge psihološke podrške (konsultacije) koje su, na zahtjev korisnika, u potpunosti pružene prije isteka roka za odustanak.'
+])],
+['Reklamacije – proizvodi sa nedostatkom',ul([
+'Vidljive nedostatke kupac je dužan prijaviti pisanim putem (e-mailom na shop@qlity.ba ili na adresu Prodavca) u roku od 8 dana od preuzimanja proizvoda. Preporučuje se da kupac pošiljku pregleda odmah po preuzimanju.',
+'Skrivene nedostatke kupac prijavljuje u roku od dva mjeseca od dana kada ih je otkrio, a najkasnije u roku od dvije godine od preuzimanja proizvoda.',
+'Uz reklamaciju se dostavlja broj narudžbe ili račun, opis nedostatka i, po mogućnosti, fotografija.',
+'Ako ne osporava nedostatak, Prodavac reklamaciju rješava bez odgađanja – popravkom, zamjenom proizvoda, sniženjem cijene ili povratom novca, prema zahtjevu kupca i u skladu sa zakonom.',
+'Ako osporava nedostatak, Prodavac kupcu odgovara pisanim putem u roku od 8 dana od prijema reklamacije.',
+'Kod osnovane reklamacije sve troškove vraćanja i ponovne dostave snosi Prodavac.',
+'Prodavac vodi evidenciju primljenih reklamacija.'
+])],
+['Pogrešna isporuka i oštećenje u transportu',p('Ako je isporučen pogrešan proizvod ili je proizvod oštećen u transportu, kupac o tome obavještava Prodavca bez odgađanja, a Prodavac o svom trošku isporučuje ispravan proizvod ili vraća plaćeni iznos, prema izboru kupca.')],
+['Garancija',p('Za proizvode za koje proizvođač daje garanciju, garancija se ostvaruje u skladu sa garantnim listom. Garancija ne isključuje prava kupca po osnovu odgovornosti Prodavca za nedostatke proizvoda.')],
+[false,'<h2>Obrazac za odustanak od ugovora</h2>'+p('Za: Qlity d.o.o. Sarajevo, ul. Envera Šehovića br. 34, 71000 Sarajevo (Novo Sarajevo), shop@qlity.ba')+p('Ovim izjavljujem da odustajem od ugovora o kupoprodaji sljedećih proizvoda:')+p('Broj narudžbe: ____________________')+p('Proizvod(i): _________________________________________________')+p('Datum narudžbe / datum prijema: ____________________')+p('Ime i prezime kupca: ____________________')+p('Adresa kupca: ____________________________________________')+p('Broj transakcijskog računa i naziv banke za povrat novca: ____________________')+p('Datum: ____________')+p('Potpis (samo ako se obrazac šalje u papirnom obliku):<br>_____________________________________________')]
+];
+
+const pages={'politika-privatnosti':['Politika privatnosti',privacy],'politika-kolacica':['Politika kolačića',cookie],'uslovi-kupovine':['Opšti uslovi korištenja i kupovine',terms],'povrat-proizvoda-i-reklamacije':['Povrat proizvoda i reklamacije',returns]};
 window.QL_PRIVACY_CONTENT={has:key=>Object.prototype.hasOwnProperty.call(pages,key),title:key=>pages[key][0],render:key=>{
 const [title,sections]=pages[key];
-return '<article class="legal-page"><a class="co-back" href="#shop">← Nazad na shop</a><h1 tabindex="-1">'+title+'</h1><nav class="legal-index" aria-label="Pravna dokumentacija">'+Object.keys(pages).filter(k=>k!==key).map(k=>link('#'+k,pages[k][0])).join('')+'</nav>'+sections.map(([t,b],i)=>section(i+1,t,b)).join('')+'</article>';
+return '<article class="legal-page"><a class="co-back" href="#shop">← Nazad na shop</a><h1 tabindex="-1">'+title+'</h1><nav class="legal-index" aria-label="Pravna dokumentacija">'+Object.keys(pages).filter(k=>k!==key).map(k=>link('#'+k,pages[k][0])).join('')+'</nav>'+sections.map(([t,b],i)=>t===false?'<section>'+b+'</section>':section(i+1,t,b)).join('')+'</article>';
 }};
 })();

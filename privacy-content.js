@@ -8,21 +8,58 @@ const external=(href,label)=>'<a href="'+href+'" target="_blank" rel="noopener n
 const contact=P('kontakt za privatnost');
 const agency=external('https://azlp.ba/','Agencija za zaštitu ličnih podataka u BiH');
 const consumer=external('https://ozp.gov.ba/zakoni','Institucija ombudsmana za zaštitu potrošača u BiH');
+const ul=items=>'<ul>'+items.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
 const privacy=[
-['Uvod',p('QLITY želi da razumijete zašto i kako se vaši lični podaci obrađuju. Informacije su zasnovane na Zakonu o zaštiti ličnih podataka BiH (Službeni glasnik BiH, broj 12/25). Podaci se trebaju prikupljati za određene svrhe, u potrebnom obimu, uz odgovarajuću zaštitu.')],
-['Kontrolor (voditelj) obrade ličnih podataka',p('Naziv: '+P('puni registrovani naziv firme')+'<br>Adresa: '+P('registrovano sjedište')+'<br>Poslovni e-mail: '+P('službeni e-mail; kuc.kuc@qlity.ba')+'<br>Kontakt za privatnost: '+contact+'<br>Identifikacioni podaci: '+P('JIB, registracija i drugi obavezni podaci'))],
-['Koje lične podatke prikupljamo',p('Obrazac za narudžbu predviđa ime i prezime, e-mail, obavezni telefon, izbor proizvoda, jezik, količinu i način plaćanja. Kurirska dostava zahtijeva ulicu i broj, grad i poštanski broj; napomena je opcionalna. Preglednik može samostalno pamtiti podatke za automatsko popunjavanje prema postavkama korisnika.')+p('Kontaktni obrazac priprema ime, e-mail i poruku za slanje putem vašeg programa za e-poštu. Podaci o zakazivanju i newsletteru pripadaju planiranim funkcijama; nisu trenutno povezani. ')],
-['Svrhe i pravni osnovi obrade',p('Za buduću obradu narudžbi i organizaciju kurirske dostave predviđen je ugovorni osnov ili radnje prije zaključenja ugovora na zahtjev kupca. Računi i zakonske evidencije zasnivaju se na primjenjivoj pravnoj obavezi. Odgovaranje na upite i zakazivanje mogu se zasnivati na predugovornim radnjama, a za druge upite na opravdanom interesu nakon procjene. Sigurnost stranice može se zasnivati na legitimnom interesu nakon dokumentovane procjene. Promotivne poruke i neobavezno praćenje zasnivaju se na dobrovoljnoj saglasnosti gdje je ona potrebna.')+p('Saglasnost nije uslov za obradu podataka neophodnih za narudžbu. '+P('potvrditi konkretne pravne osnove, zakonske obaveze i procjene interesa')+'.')],
-['Obrada podataka prilikom narudžbe',p('Ime i prezime, e-mail, telefon i adresa služe planiranoj obradi narudžbe i kurirskoj dostavi. Predviđeni načini plaćanja su pouzeće i uplata na račun. Kod bankovne uplate potrebno je utvrditi obim i način provjere uplate prije slanja. U produkciji pristup trebaju imati samo osobe kojima su podaci potrebni za obradu narudžbi i računovodstvo. U planiranom procesu kuriru se trebaju proslijediti samo potrebni podaci; kurirski partner i uslovi još nisu potvrđeni.')+p(''+P('sistem pohrane, primaoci, kategorije podataka, rokovi i kurirski partner')+'.')],
-['Zakazivanje termina',p('Ako se uvede Calendly ili drugi pružalac zakazivanja, potrebno je utvrditi ime, e-mail, datum i vrijeme termina, eventualnu poruku, uloge pružaoca, njegovu politiku privatnosti te lokaciju obrade i uslove prijenosa. Ne unosite osjetljive podatke u slobodna polja bez utvrđene potrebe i zaštite. '+P('pružalac, ugovor, podaci, svrha i međunarodni prijenosi')+'.')],
-['Newsletter i promotivne komunikacije',p('Planirano: e-mail i dobrovoljna saglasnost za novosti, ponude i promocije. Odjava će morati biti dostupna u svakoj poruci i putem potvrđenog kontakta. '+P('pružalac newslettera, evidencija saglasnosti i odjava')+'.')],
-['Dijeljenje ličnih podataka',p('Kontaktni obrazac otvara vaš program za e-poštu; Gmail, Outlook i Yahoo dostupni su kao vanjski linkovi. Slanje zavisi od vašeg izbora. '+P('primaoci, uloge, ugovori i pristup podacima')+'.')],
-['Prijenos podataka izvan BiH',p('Nije potvrđeno da li će podaci biti obrađeni ili dostupni izvan BiH. Prije uvođenja vanjskih servisa treba utvrditi države, pružaoce, pravni osnov prijenosa i odgovarajuće zaštitne mjere prema zakonu BiH. '+P('lokacije obrade i važeće zaštitne mjere')+'.')],
-['Rokovi čuvanja podataka',p('Podaci se ne bi trebali čuvati duže nego što zahtijeva utvrđena svrha ili zakonska obaveza. '+P('rokovi za narudžbe, račune, upite, rezervacije, newsletter, tehničke logove i evidencije saglasnosti')+'. Lokalna korpa pamti oznake proizvoda, jezik i količinu do njihovog uklanjanja ili brisanja pohrane; izbor postavki privatnosti vrijedi 180 dana. ')],
-['Sigurnost podataka',p(''+P('kontrola pristupa, sigurnost prijenosa i pohrane, sigurnosne kopije, incidenti i odgovornosti')+'.')],
-['Prava korisnika',p('Prema zakonu BiH možete tražiti informacije o obradi i pristup podacima, ispravku, brisanje ili ograničenje obrade, prenosivost kad su ispunjeni uslovi, te uložiti prigovor na određenu obradu. Saglasnost možete povući bez uticaja na zakonitost ranije obrade. Prava podliježu zakonskim uslovima i izuzecima, uključujući obavezno čuvanje podataka. Kada je primjenjivo, možete tražiti zaštitu od isključivo automatiziranog odlučivanja.')+p('Zahtjev podnesite na potvrđeni kontakt; identitet se provjerava samo u potrebnoj mjeri. ')],
-['Kontakt i ostvarivanje prava',p('Kontakt: '+contact+'. Imate pravo obratiti se '+agency+' radi prigovora, kao i koristiti sudsku zaštitu u skladu sa zakonom.')],
-['Izmjene Politike privatnosti',p('O promjenama koje bitno utiču na obradu podataka obavijestit ćemo vas na primjeren način. Datum posljednje odobrene verzije: '+P('datum odobrenja')+'.')]
+['Kontrolor podataka',p('Kontrolor ličnih podataka je Qlity d.o.o. Sarajevo, ul. Envera Šehovića br. 34, 71000 Sarajevo (Novo Sarajevo), JIB 4202828940003 (u daljem tekstu: Društvo). Društvo putem web shopa www.qlity.ba prodaje proizvode za organizaciju i lični razvoj, te omogućava zakazivanje usluga psihološke podrške. Lične podatke obrađuje u skladu sa Zakonom o zaštiti ličnih podataka („Službeni glasnik BiH“, broj 12/25, u daljem tekstu: Zakon).')+p('Kontakt za pitanja o zaštiti ličnih podataka: Amna Tuzović, direktor, amna.tuzovic@qlity.ba, telefon: 062 692 100.')],
+['Koje podatke prikupljamo',ul([
+'Kupci proizvoda: ime i prezime, adresa za dostavu, broj telefona, e-mail, podaci o narudžbi i iznos za plaćanje pouzećem.',
+'Zakazivanje konsultacija: ime i prezime, e-mail, broj telefona i odabrani termin.',
+'Konsultacije psihološke podrške: podaci o psihičkom zdravlju i ličnim okolnostima koje korisnik iznese tokom konsultacije – ovo su posebne kategorije ličnih podataka (podaci koji se odnose na zdravlje).',
+'Newsletter: e-mail adresa, ime (ako ga korisnik unese), datum i način prijave, te podaci o otvaranju poruka i kliku na linkove.',
+'Sadržaj komunikacije (upiti, reklamacije, izjave o odustanku).',
+'Tehnički podaci: IP adresa, kolačići i podaci o uređaju i korištenju web shopa, u skladu sa Politikom kolačića.'
+])+p('Podatke o platnim karticama Društvo ne prikuplja, jer se proizvodi plaćaju pouzećem.')],
+['Svrhe i pravni osnovi obrade',ul([
+'Obrada narudžbe, isporuka i naplata pouzećem – izvršenje ugovora.',
+'Izdavanje računa, vođenje poslovnih knjiga i porezne obaveze – zakonska obaveza.',
+'Rješavanje reklamacija i zahtjeva za odustanak – izvršenje ugovora i Zakon o zaštiti potrošača.',
+'Zakazivanje i održavanje konsultacija – izvršenje ugovora (radnje na zahtjev korisnika).',
+'Obrada podataka o zdravlju u okviru konsultacija – izričita saglasnost korisnika u skladu sa članom 11. stav (2) tačka a) Zakona, koju korisnik daje prije prve konsultacije i može je povući u svakom trenutku.',
+'Slanje newslettera – saglasnost korisnika (prijava sa potvrdom putem e-maila), koja se može povući u svakom trenutku.',
+'Sigurnost web shopa i sprečavanje zloupotreba – legitimni interes Društva.',
+'Statistika posjećenosti (Google Analytics) – saglasnost korisnika data putem banera za kolačiće.',
+'Mjerenje efikasnosti oglasa i prikazivanje prilagođenih oglasa (Meta Pixel, Google Ads) – saglasnost korisnika data putem banera za kolačiće.'
+])],
+['Podaci o zdravlju – posebna zaštita',ul([
+'Podaci o zdravlju obrađuju se isključivo radi pružanja psihološke podrške korisniku i dostupni su samo licu koje pruža konsultaciju.',
+'Prilikom zakazivanja putem Calendly ne traže se podaci o zdravlju ni razlog dolaska.',
+'Podaci o zdravlju ne dostavljaju se kurirskoj službi, servisu za newsletter, alatima za analitiku niti bilo kojem drugom primaocu i ne koriste se u marketinške svrhe.',
+'Podaci o zdravlju mogu se otkriti trećem licu samo uz izričitu saglasnost korisnika ili kada to nalaže zakon (npr. neposredna opasnost po život).'
+])],
+['Primaoci podataka (obrađivači)',ul([
+'Express One d.o.o., Hadžići – dostava pošiljki i naplata pouzećem (ime i prezime, adresa, telefon, iznos za naplatu).',
+'Calendly LLC, SAD – alat za zakazivanje termina konsultacija (ime, e-mail, telefon, termin).',
+'Brevo (Sendinblue SAS), Francuska – slanje newslettera (e-mail, ime, podaci o prijavi i otvaranju poruka).',
+'Google Ireland Limited / Google LLC – Google Analytics i Google Ads, samo uz saglasnost korisnika (pseudonimizirani podaci o korištenju web shopa).',
+'Meta Platforms Ireland Limited / Meta Platforms, Inc. – Meta Pixel, samo uz saglasnost korisnika (podaci o posjeti i radnjama na web shopu, identifikatori kolačića).',
+'Pružalac hostinga Globalhost – tehnički rad web shopa.',
+'Respect d.o.o., Sarajevo – računovodstveni servis, vođenje poslovnih knjiga.',
+'Nadležni organi – kada je to propisano zakonom.'
+])+p('Obrađivači podatke obrađuju samo po nalogu Društva, na osnovu ugovora o obradi ličnih podataka ili uslova o obradi podataka tih pružalaca. Društvo podatke ne prodaje niti ih ustupa trećim licima u marketinške svrhe.')],
+['Prenos podataka izvan Bosne i Hercegovine',p('Korištenjem servisa Calendly, Google (Analytics i Ads) i Meta Pixel podaci se mogu prenositi u Sjedinjene Američke Države, a korištenjem servisa Brevo u Evropsku uniju. Prenos se vrši samo uz primjenu zaštitnih mjera propisanih Zakonom, a naročito standardnih ugovornih klauzula o zaštiti podataka koje ti pružaoci primjenjuju. Podaci o zdravlju se ne prenose putem ovih servisa.')],
+['Rok čuvanja',ul([
+'Računi i knjigovodstvena dokumentacija – u rokovima propisanim zakonima o računovodstvu i porezima.',
+'Podaci o narudžbama i reklamacijama – dok traju zakonski rokovi za reklamacije i zahtjeve iz ugovora.',
+'Podaci o zakazanim terminima (Calendly) – 12 mjeseci od održanog termina.',
+'Podaci o zdravlju iz konsultacija – prema tački 4. ove Politike.',
+'Korisnički nalog – do brisanja naloga na zahtjev korisnika.',
+'Podaci za newsletter – do odjave, odnosno povlačenja saglasnosti.',
+'Google Analytics – do 14 mjeseci (postavka zadržavanja podataka).',
+'Kolačići – prema Politici kolačića.'
+])],
+['Zaštita podataka',p('Društvo primjenjuje tehničke i organizacione mjere zaštite: šifriranu vezu (HTTPS), zaštitu pristupa lozinkom i dvofaktorskom autentifikacijom, ograničen pristup podacima samo ovlaštenom licu, odvojeno i šifrovano čuvanje podataka o zdravlju, redovne sigurnosne kopije i ugovore o obradi sa obrađivačima. Društvo ne vrši automatizovano odlučivanje koje proizvodi pravne učinke za korisnike. Prikazivanje prilagođenih oglasa putem Meta i Google oglašivačkih alata vrši se samo uz saglasnost korisnika, koja se može povući u postavkama kolačića.')],
+['Prava ispitanika',p('Svako lice čije podatke Društvo obrađuje ima pravo na informaciju i pristup podacima, ispravku, brisanje, ograničenje obrade, prenosivost, prigovor na obradu (uključujući prigovor na direktni marketing) i povlačenje saglasnosti u svakom trenutku, bez uticaja na zakonitost obrade prije povlačenja. Zahtjevi se upućuju na kontakt naveden u tački 1. Društvo odgovara najkasnije u roku od 30 dana. Ispitanik ima pravo podnijeti prigovor Agenciji za zaštitu ličnih podataka u Bosni i Hercegovini.')],
+['Izmjene',p('Društvo može izmijeniti ovu Politiku privatnosti. Važeća verzija uvijek je objavljena u web shopu.')+p('Sarajevo, 17.12.2026. godine<br>Qlity d.o.o. Sarajevo<br>Direktor: Amna Tuzović')]
 ];
 const cookie=[
 ['Šta su kolačići i slične tehnologije',p('Kolačići su male datoteke koje preglednik može pohraniti. Lokalna pohrana (localStorage) čuva podatke na uređaju bez automatskog slanja serveru. Postavke preglednika mogu uticati na obje tehnologije.')],
